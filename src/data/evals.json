@@ -29,5 +29,15 @@
       "note": "a coin flip scores 0.25; the upper end of the 95% interval was under 0.25 in three of the four rows and reached 0.292 in the fourth"
     },
     "caption": "Pair score and its 95% t interval over six clusters, under Opus 4.8's marks. A lower end below 0 is drawn at 0."
+  },
+  "outside-judge": {
+    "word": "83% against an 85% bar",
+    "number": {
+      "cells": "83%",
+      "rest": "agreement on key-evidence marks; the bar was 85%",
+      "sr": "83%: the two judges' raw agreement on key-evidence marks. The bar, set in advance, was 85%. Verdict marks 89%, other marks 90%.",
+      "note": "raw agreement on key-evidence marks, 168 answers; the registered bar was 85% on every kind of mark"
+    },
+    "caption": "Raw agreement between two judges on each kind of mark, 168 answers; 95% bootstrap interval over six clusters. The line is the registered bar."
   }
 }

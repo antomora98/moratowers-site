@@ -31,6 +31,7 @@ const MARKS: Record<string, string> = {
   pilot: '<path shape-rendering="crispEdges" d="M2.5 3.5h11"/><path shape-rendering="crispEdges" d="M6.5 8.5h3v5h-3z"/>',
   'reward-audit': '<path shape-rendering="crispEdges" d="M2.5 5.5h10v5h-10zM7.5 5.5v5"/>',
   'open-models': '<path shape-rendering="crispEdges" fill="currentColor" d="M2.5 5.5h4v4h-4z"/><path shape-rendering="crispEdges" d="M9.5 5.5h4v4h-4z"/>',
+  'outside-judge': '<path shape-rendering="crispEdges" d="M2.5 4.5h4v7h-4zM9.5 6.5h4v5h-4z"/>',
 };
 for (const { entry: c } of all) {
   if (!MARKS[c.id]) throw new Error(`${c.id}: no mark`);
@@ -41,7 +42,7 @@ const prev = all[i - 1]?.entry, next = all[i + 1]?.entry;
 const N = all.length;
 const sep = ' · ';
 ---
-<Base title={`${d.title} | moratowers`} description={question} path={`/evals/${entry.id}/`}
+<Base title={`${d.title} | moratowers`} description={d.description ?? question} path={`/evals/${entry.id}/`}
   fonts={['geist-serif-400', 'geist-mono-400']} styles={['site', 'motion', 'nav', 'case', 'brand', 'charts']} rain footer>
 <a class="skip" href="#case">skip to the case</a>
 <TopNav here="evals" />

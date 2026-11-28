@@ -85,5 +85,17 @@
       { "id": "pair", "label": "pair score", "coin_flip": "0.25", "best": "0.18", "or_less": true, "constant": "0" },
       { "id": "both", "label": "both folders in one episode", "coin_flip": "0.25", "best": "1.00", "sizes_rule": "0.73" }
     ]
+  },
+  "outside-judge": {
+    "source": "results/2026-11-22-outside-judge/README.md in the vet-bench repository, Read 1: raw agreement, Cohen's kappa, Gwet's AC1 and the cluster bootstrap of raw agreement.",
+    "bar": "0.85",
+    "clusters": "six",
+    "answers": 168,
+    "scale": { "min": 0.6, "max": 1, "ticks": [0.6, 0.8, 1] },
+    "rows": [
+      { "label": "verdict", "units": 168, "raw": "0.8929", "lo": "0.8472", "hi": "0.9444", "kappa": "0.7824", "ac1": "0.7900" },
+      { "label": "key evidence", "units": 168, "raw": "0.8333", "lo": "0.7500", "hi": "0.9306", "kappa": "0.6721", "ac1": "0.6669" },
+      { "label": "other marks", "units": 372, "raw": "0.8978", "lo": "0.8397", "hi": "0.9667", "kappa": "0.7322", "ac1": "0.8359" }
+    ]
   }
 }

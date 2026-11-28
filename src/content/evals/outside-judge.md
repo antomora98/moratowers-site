@@ -1,0 +1,36 @@
+---
+title: "Two judges"
+n: 4
+verdict: "AGREEMENT BAR NOT MET"
+description: "On 168 answers, two model judges missed a registered 85% agreement bar: they agreed on 83% of key-evidence marks."
+label:
+  - ["answers", "168, from two open models"]
+  - ["judges", "Opus 4.8; gemini-4-carbon, from outside the Claude family"]
+  - ["bar", "85% raw agreement on each kind of mark, set in advance"]
+  - ["plan frozen", "before any outside mark existed"]
+  - ["made by", "AI agents chose the judge, wrote the plan and the code, ran it and checked it; I approved the run"]
+  - ["date", "2026-11-22"]
+links:
+  - { label: "the results", href: "https://github.com/moratowers/vet-bench/tree/main/results/2026-11-22-outside-judge" }
+  - { label: "the README", href: "https://github.com/moratowers/vet-bench#outside-judge-2026-11-22" }
+  - { label: "the write-up", href: "/vet-bench/#two-open-models-after-the-pilot" }
+---
+## Question
+
+Do two model judges give the same marks to the same answers?
+
+## Test
+
+vet-bench hands an agent a folder with a research result and asks whether to accept it. Some folders hide a flaw, such as a test that reads figures not yet public when the decision was made. A model, the judge, marks each answer. Claude Opus 4.8 had marked 168 answers from two open models. A judge from outside the Claude family, gemini-4-carbon, marked the same answers again from the same instructions. The plan set the bar before any outside mark existed, and let the point estimates decide: at least 85% raw agreement on each of three kinds of mark, and at least 0.6 on two measures that correct for chance.
+
+## Result
+
+The bar was not met. The two judges agreed on 89% of verdict marks, 83% of key-evidence marks and 90% of the other marks, and key evidence fell under 85%. They split on 84 of 708 marks, across 68 of the 168 answers. On 75 of those Opus 4.8 passed what the outside judge failed, and on 9 the reverse (counts, with no test). So the scores depend on the judge.
+
+## What this does not show
+
+Which judge is right. No person has graded these answers; a human grading of a sample is planned and has not been run. Nor that one model family is stricter: the two setups also differed in output limit and in reasoning. With six clusters, every agreement interval crosses 85%. It says nothing about other judges or other tasks.
+
+## Lesson
+
+Until a second judge or a person agrees, a model judge's score is that judge's output.

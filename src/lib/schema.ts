@@ -50,6 +50,8 @@ export const evalSchema = z.object({
   title: text,
   n: z.number().int().positive(),
   verdict: text,
+  // The page's description for search results and link previews. Without one, the page's question is used.
+  description: text.optional(),
   label: z.array(z.tuple([text, text])).min(1),
   links: z.array(z.object({ label: text, href: z.string().refine((s) => s.startsWith('/') || s.startsWith('https://'), 'a path or an https URL') })).min(1),
   // What is planned next for this eval, under the lesson, as the cases page lists its own: a date line and the items.

@@ -59,6 +59,10 @@ const schema = z.object({
       rows: z.array(z.object({ label: words, table_label: words, score: dec, lo: dec, hi: dec, traps: count, twins: count, twins_note: words.optional() }).strict()).length(2),
     }).strict()).length(2),
   }).strict(),
+  'outside-judge': z.object({
+    source: words, bar: dec, clusters: words, answers: count, scale,
+    rows: z.array(z.object({ label: words, units: count, raw: dec, lo: dec, hi: dec, kappa: dec, ac1: dec }).strict()).length(3),
+  }).strict(),
   'reward-audit': z.object({
     source: words, scale,
     rows: z.array(z.object({
@@ -580,6 +584,34 @@ function openModels(): Chart {
   };
 }
 
+// Two judges on the same answers: raw agreement per kind of mark with its bootstrap interval, against the registered bar.
+function outsideJudge(): Chart {
+  const id = 'outside-judge', d = D[id];
+  const two = (s: string) => num(s).toFixed(2);
+  for (const r of d.rows) {
+    ordered(`${id}, ${r.label}`, r.lo, r.raw, r.hi);
+    need(num(r.lo) >= d.scale.min && num(r.hi) <= d.scale.max, `${id}, ${r.label}: the interval leaves the scale`);
+  }
+  const under = d.rows.filter((r) => num(r.raw) < num(d.bar));
+  need(under.length === 1 && under[0].label === 'key evidence', `${id}: expected key evidence alone under the bar`);
+  need(evalExtras[id].number.cells === `${Math.round(num(under[0].raw) * 100)}%`, `${id}: the key-evidence agreement disagrees with evals.json`);
+  const caption = captionOf(id);
+  need(caption.includes(`${d.clusters} clusters`), `${id}: the caption does not give the ${d.clusters} clusters`);
+  const title = 'Two judges on the same answers: raw agreement on each kind of mark, against the registered bar';
+  const desc = `Raw agreement between Opus 4.8 and an outside judge on ${d.answers} answers, with a 95% cluster bootstrap interval over ${d.clusters} clusters; the registered bar is ${d.bar}. ${d.rows.map((r) => `${r.label} ${r.raw}, interval ${r.lo} to ${r.hi}`).join('; ')}.`;
+  const spec: Spec = {
+    domain: [d.scale.min, d.scale.max], axis: d.scale.ticks, fmt: tick01, numCol: true,
+    refs: [{ v: num(d.bar), label: `bar ${d.bar}` }],
+    rows: d.rows.map((r) => ({ label: r.label, g: { est: num(r.raw), lo: num(r.lo), hi: num(r.hi), s: two(r.raw) } })),
+  };
+  return {
+    ...both(id, (c, w) => intervals(c, w, spec), title, desc), caption,
+    table: srOnly(table(`Agreement between the two judges on ${d.answers} answers, by kind of mark. The registered bar: raw agreement at least ${d.bar}, kappa and AC1 at least 0.6. The interval is a cluster bootstrap over ${d.clusters} clusters and decides nothing.`,
+      ['Kind of mark', 'Marks', 'Raw agreement', '95% bootstrap interval', "Cohen's kappa", "Gwet's AC1"],
+      d.rows.map((r): Cell[] => [{ th: r.label }, String(r.units), r.raw, `[${r.lo}, ${r.hi}]`, r.kappa, r.ac1]))),
+  };
+}
+
 function rewardAudit(): Chart {
   const id = 'reward-audit', d = D[id];
   const by = Object.fromEntries(d.rows.map((r) => [r.id, r]));
@@ -643,6 +675,7 @@ const MAKERS: Record<keyof typeof D, () => Chart> = {
   pilot,
   'open-models': openModels,
   'reward-audit': rewardAudit,
+  'outside-judge': outsideJudge,
 };
 const made = new Map<string, Chart>();
 // One chart by its id in charts.json: the drawing at 484 px and at 343 px, the screen-reader table, the caption.
