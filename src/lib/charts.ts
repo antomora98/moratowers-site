@@ -566,7 +566,7 @@ function openModels(): Chart {
   const scores = all.map((r) => num(r.score));
   need(evalExtras[id].number.cells === `${Math.min(...scores).toFixed(2)} to ${Math.max(...scores).toFixed(2)}`, `${id}: the range of scores disagrees with evals.json`);
   const title = 'Two open models: pair scores with 95% intervals, without and with the checklist, against a coin flip';
-  const desc = `Pair score on ${d.clusters} task clusters, three repeats each, one grader; a coin flip scores ${d.coin_flip}. ${d.models.map((m) => `${m.name} ${m.rows.map((r) => `${r.table_label} ${two(r.score)}, interval ${two(r.lo)} to ${two(r.hi)}`).join('; ')}.`).join(' ')}${below ? ` A lower end below ${d.scale.min} is drawn at ${d.scale.min}.` : ''}`;
+  const desc = `Pair score on ${d.clusters} task clusters, three repeats each, under Opus 4.8's marks; a coin flip scores ${d.coin_flip}. ${d.models.map((m) => `${m.name} ${m.rows.map((r) => `${r.table_label} ${two(r.score)}, interval ${two(r.lo)} to ${two(r.hi)}`).join('; ')}.`).join(' ')}${below ? ` A lower end below ${d.scale.min} is drawn at ${d.scale.min}.` : ''}`;
   const spec = (m: (typeof d.models)[number]): Spec => ({
     head: m.name, domain: [d.scale.min, d.scale.max], axis: d.scale.ticks, fmt: tick01, numCol: true,
     refs: [{ v: num(d.coin_flip), label: `coin flip ${d.coin_flip}` }],

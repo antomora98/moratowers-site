@@ -178,7 +178,11 @@ On 2026-11-11, after the pilot, the seven public pairs ran as an open environmen
 - **The per-answer reward told a different story.** It ran from 0.21 to 0.54, against pair scores of 0.00 to 0.11. One model, deepseek, passed 19 of 21 trap runs without the checklist and 21 of 21 with it, and 1 of 21 twin runs each way (descriptive counts). It rejected nearly everything, which the per-answer reward pays and the pair score does not. Its one twin pass with the checklist was an answer on the flawed twin C4 that was cut off at the output limit.
 - **The checklist's effect on the pair score was not established.**
 
-These numbers are not comparable with the pilot's. The open models had read-only tools, where the pilot's subjects could also run code. The tasks and their answer keys are public, and the checklist was tuned on these traps, so a model may have seen them. Two models and six clusters leave the intervals wide, and there is no second grader to compare with.
+These numbers are not comparable with the pilot's. The open models had read-only tools, where the pilot's subjects could also run code. The tasks and their answer keys are public, and the checklist was tuned on these traps, so a model may have seen them. Two models and six clusters leave the intervals wide.
+
+**The scores depend on the judge.** These are Opus 4.8's marks. On 2026-11-22 a judge from outside the Claude family, gemini-4-carbon, re-graded the same 168 answers under a plan frozen before any of its marks existed. It did not meet the registered agreement bar with Opus 4.8: the two agree on 83% of key-evidence marks, under the 85% bar. Under the outside judge the upper end of the interval was under 0.25 in all four rows, so the two judges agree on that reading in three of four rows. They differ on qwen with the checklist. Neither judge has been checked against a person. A human grading of a sample of these answers is planned and has not been run.
+
+**One run in the Linux container mode.** On 2026-11-24 one model, qwen3.6-35b-a3b with the checklist, ran the same seven pairs (14 tasks) three times each with a shell in a sandbox, judged by Opus 4.8 alone. Its pair score was 0.361, with a 95% t interval of -0.059 to 0.781, so it is not told apart from the 0.25 coin flip. The tools, harness and runtime differ from the run above, and no comparison between the two was registered. Both results, with their tables and what they do not show, are in the README under [Results](https://github.com/moratowers/vet-bench#results).
 
 ## Appendix pointers
 

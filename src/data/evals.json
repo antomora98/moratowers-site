@@ -28,6 +28,6 @@
       "sr": "The four pair scores ran from 0.00 to 0.11; a coin flip scores 0.25. The upper end of the 95% interval was under 0.25 in three of the four rows and reached 0.292 in the fourth.",
       "note": "a coin flip scores 0.25; the upper end of the 95% interval was under 0.25 in three of the four rows and reached 0.292 in the fourth"
     },
-    "caption": "Pair score and its 95% t interval over six clusters, one grader. A lower end below 0 is drawn at 0."
+    "caption": "Pair score and its 95% t interval over six clusters, under Opus 4.8's marks. A lower end below 0 is drawn at 0."
   }
 }
