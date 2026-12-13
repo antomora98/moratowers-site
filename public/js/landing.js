@@ -55,6 +55,9 @@ function serifWord(text, rows2 = SERIF_ROWS) {
   c.font = `${size2}px ${TFACE}`;
   const m = c.measureText(text);
   const W = Math.ceil(m.actualBoundingBoxLeft + m.actualBoundingBoxRight) + 2, A = rows2 * sh;
+  // The glass landing draws no letters in the rain, and only the width sets the rain's type size: skip the pixel scan,
+  // the slowest step of the page's start.
+  if (GLASS) return { w: Math.ceil(W / sw), cells: [] };
   c.canvas.width = W;
   c.canvas.height = A + 2;
   c.font = `${size2}px ${TFACE}`;
@@ -125,7 +128,9 @@ const tctx = titleCan.getContext("2d");
 const atlas = document.createElement("canvas");
 const actx = atlas.getContext("2d");
 const SPEED = [3.2, 9.5], TRAIL = [9, 22], TRAVEL = [14, 52], WAIT = [0.5, 4];
-const AREA = 40;
+// One stream per AREA cells. It was 40 while about 40% of streams never drew (see spawn); 67 keeps the same number
+// drawing at once (about 450 on a 1350 x 940 window, counted 2026-12-12), so the rain looks as approved.
+const AREA = 67;
 const TOP = 0.28;
 const TRAIL_A = 0.6, HEAD_A = 0.42, RED_ROWS = 1.6, FLASH_S = 0.42;
 const TILE_A = 0.24;
@@ -269,7 +274,9 @@ function busy(s) {
 function spawn(s, first) {
   for (let k = 0; k < 4; k++) {
     s.c = Math.floor(rnd() * cols);
-    s.start = rnd() < TOP && tr0 > 2 ? Math.floor(rnd() * (tr0 - 1)) : Math.floor(rnd() * rows);
+    // Some streams start above the title's letters so the rain falls into them. The glass landing has no title (tr0 is
+    // Infinity), so every stream starts on a real row; before 2026-12-12 these streams started at Infinity and never drew.
+    s.start = rnd() < TOP && Number.isFinite(tr0) && tr0 > 2 ? Math.floor(rnd() * (tr0 - 1)) : Math.floor(rnd() * rows);
     s.end = Math.min(rows, s.start + Math.round(TRAVEL[0] + (TRAVEL[1] - TRAVEL[0]) * rnd()));
     if (!busy(s)) break;
   }
@@ -556,7 +563,8 @@ addEventListener("pageswap", (e) => {
   if (!motionOn()) vt.skipTransition();
 });
 let fontIn = false;
-const fontsReady = (document.fonts ? Promise.all([document.fonts.load(`13px ${FACE}`), SERIF_ALL && document.fonts.load(`40px ${TFACE}`)]).catch(() => {
+// Only the face the rain draws in: in the serif look, Plex Mono is never drawn, so it is not fetched or waited for.
+const fontsReady = (document.fonts ? Promise.all([!SERIF_ALL && document.fonts.load(`13px ${FACE}`), SERIF_ALL && document.fonts.load(`40px ${TFACE}`)]).catch(() => {
 }) : Promise.resolve()).then(() => {
   if (SERIF_ALL) PLANS = serifPlans();
   fontIn = true;

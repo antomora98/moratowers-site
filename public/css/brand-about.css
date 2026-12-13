@@ -348,7 +348,8 @@
 }
 
 /* The site's chrome mark after the name: his own mark, no tile and no edge, decorative,
-   never alone on a line. glass-mark.js draws it into a canvas; a still of its first frame holds the place until then. */
+   never alone on a line. src/scripts/glass-scene.js draws it into a canvas; a still of its first frame holds the
+   place until then. */
 .aboutpage h1 .tail { white-space: nowrap; }
 .aboutpage h1 .namemark {
   display: inline-block;

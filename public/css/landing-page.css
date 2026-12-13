@@ -330,7 +330,8 @@ html[data-splash] .hero .lede .lq {
   color: var(--dim);
 }
 /* The first screen. One group, centred in the window: the chrome tower m, its line, and the two questions.
-   The mark is a quarter of the window's height (the hero is 40svh and the mark fills 62% of it, set in glass-mark.js).
+   The mark is a quarter of the window's height (the hero is 40svh and the mark fills 62% of it, set in
+   src/scripts/glass-scene.js).
    Every gap is a step of one scale: 8, 24, 40, 64 px. Type is four sizes: 13 mono, 16 and 20 serif, 22 serif. */
 html[data-splash] {
   --hero-h: clamp(230px, 40svh, 420px);
@@ -349,8 +350,8 @@ html[data-splash] .hero {
   margin-bottom: 0;
 }
 /* A still of the chrome mark's first frame holds its place until the canvas has drawn that frame. It sits where
-   glass-mark.js draws: the mark fills 62% of the hero's height or half its width, whichever is less, and the still is
-   1.033 times the mark's height (it includes the bevel and the turned side). */
+   src/scripts/glass-scene.js draws: the mark fills 62% of the hero's height or half its width, whichever is less,
+   and the still is 1.033 times the mark's height (it includes the bevel and the turned side). */
 html[data-splash] .hero .flatm {
   height: min(64.05cqh, 48.85cqw);
   width: auto;
@@ -358,9 +359,10 @@ html[data-splash] .hero .flatm {
 html[data-splash] .hero.glassed .flatm {
   opacity: 0;
 }
-/* The line sits 24 px under the mark's foot, which glass-mark.js reports as --glass-bottom. Until the script has run,
-   the same figure comes from the script's own rule: half of 62% of the hero's height, or half of half its width times
-   the mark's height over its width (871 / 921), whichever is less. So the line does not move when the script reports. */
+/* The line sits 24 px under the mark's foot, which src/scripts/glass-scene.js reports as --glass-bottom. Until the
+   script has run, the same figure comes from the script's own rule: half of 62% of the hero's height, or half of half
+   its width times the mark's height over its width (871 / 921), whichever is less. So the line does not move when the
+   script reports. */
 html[data-splash] .hero .lede {
   top: calc(50% + var(--glass-bottom, min(31cqh, 23.64cqw)) + 24px);
 }

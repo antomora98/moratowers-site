@@ -17,4 +17,13 @@ export default defineConfig({
   integrations: [sitemap({ filter: (page) => !DRAFTS.some((d) => page === `${SITE}${d}`) })],
   // Off so a post copied from its source keeps its straight quotes and hyphens as written (src/posts/).
   markdown: { smartypants: false },
+  vite: {
+    build: {
+      // three.js ships under the MIT license, whose notice must stay with the code: keep @license comments in the bundle.
+      rolldownOptions: { output: { comments: { legal: true } } },
+      // In kB of 1,000 bytes: 512 kB is the 500 KiB past which PageSpeed asks for a source map, which the chrome mark's
+      // bundle does not ship (src/scripts/glass-scene.js). The build warns if the bundle grows past that line.
+      chunkSizeWarningLimit: 512,
+    },
+  },
 });

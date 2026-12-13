@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import TopNav from '../components/TopNav.astro';
 import { landing } from '../lib/landing';
 import { pages } from '../lib/pages';
-import { IMPORTMAP } from '../lib/inline';
 import { aboutLd } from '../lib/jsonld';
 // About, the front door: who I am, in a few lines; the two ways on, each a command and its question (the evals page and
 // the cases page); contact, where to read next, and not advice.
@@ -15,11 +14,7 @@ const nameTail = nameWords.pop();
 const nameHead = nameWords.join(' ');
 ---
 <Base title={m.title} description={m.description} path="/about/" jsonld={aboutLd()} fonts={['geist-serif-400', 'geist-mono-400']}
-  styles={['site', 'motion', 'nav', 'brand', 'brand-about']} rain footer
-  importmap={IMPORTMAP} preloads={[
-    { href: '/js/glass-mark.js', as: 'module' },
-    { href: '/vendor/three-0.170.0/build/three.module.js', as: 'module' },
-  ]}>
+  styles={['site', 'motion', 'nav', 'brand', 'brand-about']} rain footer>
 <a class="skip" href="#main">skip to the text</a>
 <TopNav here="about" />
 <main id="main" class="aboutpage">
@@ -32,5 +27,5 @@ const nameHead = nameWords.join(' ');
 <p class="links go"><a href="/story/">&gt; cat story.md</a></p>
 <p class="notadvice">{a.not_advice}</p>
 </main>
-<script is:inline type="module" src="/js/glass-mark.js"></script>
+<script src="../scripts/glass-mark.js"></script>
 </Base>
