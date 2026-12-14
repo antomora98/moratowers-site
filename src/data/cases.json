@@ -31,14 +31,14 @@
     "caption": "One square per event scanned. Crossed: never arbitrage. An exact count over all 860 events, no interval."
   },
   "novig-favorites": {
-    "description": "Do heavy favorites on Novig win more often than their price says? Scored outcomes beat breakeven by 3.95 points, but 43.7% could not be scored, and not at random.",
+    "description": "Do heavy favorites on Novig win more often than their price says? Scored outcomes beat breakeven by 3.66 points, but 44.6% could not be scored, and not at random.",
     "number": {
-      "cells": "+3.95",
-      "rest": "points, interval 0.44 to 7.01, scored outcomes only",
-      "sr": "+3.95 points, interval 0.44 to 7.01, scored outcomes only",
+      "cells": "+3.66",
+      "rest": "points, interval 0.12 to 6.75, scored outcomes only",
+      "sr": "+3.66 points, interval 0.12 to 6.75, scored outcomes only",
       "note": "the audit's checker compared 270,232 values across all 53 ideas (run 3, 2026-10-25); this number is not one of them: it is the gap between two values it did compare"
     },
-    "caption": "Points over breakeven on scored outcomes, 95% Wilson interval; below, the share of 943 outcomes that could not be scored. Price band withheld."
+    "caption": "Points over breakeven on scored outcomes, 95% Wilson interval; below, the share of 951 outcomes that could not be scored. Price band withheld."
   },
   "pump-graduation": {
     "description": "Buy a pump.fun memecoin five minutes after it graduates, sell at sixty. Over 4,158 replayed round trips the mean net return was -53.5% per trade, interval -55.8% to -50.9%.",

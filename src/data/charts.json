@@ -19,12 +19,12 @@
   },
   "novig-favorites": {
     "source": "The case's result table: the win rate over breakeven on the scored outcomes with its Wilson interval, the share not scored and the count of outcomes.",
-    "points": "+3.95",
-    "lo": "0.44",
-    "hi": "7.01",
+    "points": "+3.66",
+    "lo": "0.12",
+    "hi": "6.75",
     "breakeven": "0",
-    "not_scored": "43.7",
-    "outcomes": "943",
+    "not_scored": "44.6",
+    "outcomes": "951",
     "scale": { "min": -2, "max": 8, "ticks": [-2, 0, 2, 4, 6, 8] }
   },
   "logical-arbitrage": {

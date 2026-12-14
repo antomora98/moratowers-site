@@ -2,7 +2,7 @@
 title: "Heavy favorites on Novig"
 gate: "not_established"
 cause: "blocked"
-list_meta: "blocked. 3.95 points over breakeven where it could be scored; 43.7% could not be, and not at random."
+list_meta: "blocked. 3.66 points over breakeven where it could be scored; 44.6% could not be, and not at random."
 n: 3
 of: 5
 reviewed: "2026-09-29"
@@ -16,7 +16,7 @@ Heavy favorites on Novig win more often than their price says. Rest as a maker a
 
 ## Test
 
-On the outcomes that could be scored, the win rate beat breakeven by 3.95 points, interval 0.44 to 7.01. But 43.7% of outcomes could not be scored, and not at random: the borderline cases that could be scored lost. Because of what went missing, the audit's luck correction across all 53 ideas treats this interval as void, so it does not beat luck. The tested price band is withheld.
+On the outcomes that could be scored, the win rate beat breakeven by 3.66 points, interval 0.12 to 6.75. But 44.6% of outcomes could not be scored, and not at random: the borderline cases that could be scored lost. Because of what went missing, the audit's luck correction across all 53 ideas treats this interval as void, so it does not beat luck. The tested price band is withheld. These figures were recomputed in December 2026, after two errors in the table's program were fixed and one counting rule was settled after the results were known. The earlier figures were 3.95, 0.44 to 7.01 and 43.7%.
 
 ## Cause of death
 
