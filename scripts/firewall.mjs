@@ -54,7 +54,7 @@ const IGNORED = (rel) => rel === 'package-lock.json' || rel.startsWith('node_mod
 // Pinned files (Antonio's yes, 2026-11-03): third-party or binary bytes that read as noise to the
 // rules, so they are not scanned as text. Each must instead match its official copy byte for byte (three.js from the
 // npm tarball three@0.170.0; the glass models from their original exports); any other content is a hit. Keyed by the path
-// under public/ (and the same path under dist/).
+// under public/ (and the same path under dist/), or under src/ for three.js, which sits there so only its bundle deploys.
 const PINNED = {
   // The two glass models are the original Vitrum exports (mark.glb 28b589f0..., line1.glb 12ed4289...) after gltfpack 1.3.0
   // -vn 12 (2026-11-05: quantized, no decoder, materials kept; 6.7 MB to 1.1 MB).
@@ -64,7 +64,7 @@ const PINNED = {
   'js/count.js': '792b7abd26c1fb6ae62906833e09a301251e2641816e69e4f95aba518f3fe3f0',
   'vendor/three-0.170.0/build/three.module.js': 'ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb',
 };
-const pinnedKey = (rel) => { const m = rel.match(/^(?:public|dist)\/(.+)$/); return m && PINNED[m[1]] ? m[1] : null; };
+const pinnedKey = (rel) => { const m = rel.match(/^(?:public|dist|src)\/(.+)$/); return m && PINNED[m[1]] ? m[1] : null; };
 function checkPinned(rel, bytes, shown = null) {
   const key = pinnedKey(rel);
   if (createHash('sha256').update(bytes).digest('hex') !== PINNED[key]) hits.add(`pinned_mismatch  ${shown || rel}`);

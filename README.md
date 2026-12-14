@@ -10,7 +10,7 @@ This site is not advice and gives no signals or trade ideas.
 
 - **Astro, static.** Every page is plain HTML rendered at build time. Turn JavaScript off and you can still read every page.
 - **Motion is an extra, not a requirement.** The glass word, the rain and the page transitions switch on after the page has loaded, and stay off if your system asks for reduced motion (`prefers-reduced-motion`).
-- **Nothing from a CDN.** The fonts (Geist Mono, Geist Serif and IBM Plex Mono, all under the SIL Open Font License) are self-hosted in `public/fonts/`. three.js 0.170.0 and the glass model are copies in `public/vendor/` and `public/models/`, checked by sha256 in the firewall below.
+- **Nothing from a CDN.** The fonts (Geist Mono, Geist Serif and IBM Plex Mono, all under the SIL Open Font License) are self-hosted in `public/fonts/`. The three.js 0.170.0 source is a copy in `src/vendor/` (the build bundles only the parts the site uses) and the glass model a copy in `public/models/`, both checked by sha256 in the firewall below.
 - **A strict content security policy.** Each page writes its policy first in `<head>`; `scripts/cspcheck.mjs` fails the build if it moves.
 - **Analytics after the page.** GoatCounter loads a second after the page has loaded, so it never blocks reading.
 - **A small house-style lint.** The build fails if the rendered pages contain an em dash or a dollar sign directly before a digit (`scripts/contentlint.mjs`).
