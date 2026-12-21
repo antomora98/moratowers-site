@@ -1,22 +1,33 @@
 ---
-import { pages } from '../lib/pages';
-import { EVALS_REDIRECT } from '../lib/inline';
-import { CSP } from '../lib/csp';
-// /evals/ (the nav's 'evals', About's '> ls evals') opens the first eval card, as /case/ opens case 1
-// (case/index.astro, copied). The refresh is the way when scripts are off; the canonical names the page it opens.
-// The dark page colour comes from site.css, a render-blocking stylesheet, so nothing flashes white and no element
-// carries a style attribute.
+import Base from '../layouts/Base.astro';
+import TopNav from '../components/TopNav.astro';
+import { pages, evalExtras } from '../lib/pages';
+import { getEvals, nwWords } from '../lib/site';
+// /evals/ (the nav's 'evals', the landing's and About's '> ls evals'): the list of eval cards, each with its question,
+// its verdict and its plain word, then the other pages and repositories of the work (pages.json evals). One column
+// like the error log.
+const m = pages.meta.evals;
+const E = pages.evals;
+const all = await getEvals();
+for (const { entry } of all) if (!evalExtras[entry.id]) throw new Error(`${entry.id}: no entry in evals.json`);
 ---
-<!doctype html>
-<html lang="en">
-<head>
-<meta http-equiv="content-security-policy" content={CSP} />
-<meta charset="utf-8" />
-<meta http-equiv="refresh" content="0; url=/evals/pilot/" />
-<title>{pages.meta.evals.title}</title>
-<link rel="canonical" href={new URL('/evals/pilot/', Astro.site).href} />
-<link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64" />
-<link rel="stylesheet" href="/css/site.css" />
-</head>
-<body><script is:inline set:html={EVALS_REDIRECT}></script><p><a href="/evals/pilot/">&gt; cat pilot.md</a></p></body>
-</html>
+<Base title={m.title} description={m.description} path="/evals/" fonts={['geist-serif-400', 'geist-mono-400']}
+  styles={['site', 'motion', 'nav', 'brand', 'brand-errors', 'brand-list']} rain footer>
+<a class="skip" href="#main">skip to the list</a>
+<TopNav here="evals" />
+<main id="main" class="errpage listpage">
+<p class="ln">{E.prompt}</p>
+<h1>{E.h1}</h1>
+{E.intro.map((p) => <p class="intro">{p}</p>)}
+<ol class="items">
+{all.map(({ entry, question }) => <li><a href={`/evals/${entry.id}/`}><span class="ln">&gt; cat {entry.id}.md</span><span class="t" set:html={nwWords(entry.data.title)}></span><span class="q">{question}</span><span class="rec"><span class="gate">{entry.data.verdict}</span>{evalExtras[entry.id].word}</span></a></li>)}
+</ol>
+<section class="block" aria-labelledby="more-h">
+<h2 class="lbl" id="more-h">Also</h2>
+<ul class="items more">
+{E.items.map((it) => <li><a href={it.href}><span class="ln">&gt; {it.label}</span><span class="q">{it.text}</span></a></li>)}
+</ul>
+</section>
+<p class="ln endprompt"><a href={E.end.href}>{E.end.label}</a></p>
+</main>
+</Base>

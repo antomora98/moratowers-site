@@ -1,19 +1,32 @@
 ---
-import { pages } from '../../lib/pages';
-import { CASE_REDIRECT } from '../../lib/inline';
-import { CSP } from '../../lib/csp';
-// /case/ (the nav's 'cases') opens case 1, or the case its hash names, as the design's case/index.html does. The
-// refresh is the way when scripts are off; the canonical names the page it opens.
+import Base from '../../layouts/Base.astro';
+import TopNav from '../../components/TopNav.astro';
+import { pages, caseExtras } from '../../lib/pages';
+import { getCases, gateWord, causeLabel, nwWords } from '../../lib/site';
+import { CASE_HASH } from '../../lib/inline';
+// /case/ (the nav's 'cases'): the five public case files, each with its verdict, its cause and its one-line summary,
+// then the ledger of all the closed ideas. An old link to /case/#slug still opens that case (CASE_HASH).
+const C = pages.cases;
+const all = await getCases();
+for (const c of all) if (!caseExtras[c.id]) throw new Error(`${c.id}: no entry in cases.json`);
 ---
-<!doctype html>
-<html lang="en">
-<head>
-<meta http-equiv="content-security-policy" content={CSP} />
-<meta charset="utf-8" />
-<meta http-equiv="refresh" content="0; url=/case/logical-arbitrage/" />
-<title>Cases | moratowers</title>
-<link rel="canonical" href={new URL('/case/logical-arbitrage/', Astro.site).href} />
-<link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64" />
-</head>
-<body style="background:#0f0e0b;color:#e6e1cf;font:13px/16px ui-monospace,monospace"><script is:inline set:html={CASE_REDIRECT}></script><p><a style="color:inherit;text-decoration:none" href="/case/logical-arbitrage/">{pages.case.index}</a></p></body>
-</html>
+<Base title={pages.meta.cases.title} description={`${C.question} ${C.list_intro}`} path="/case/" fonts={['geist-serif-400', 'geist-mono-400']}
+  styles={['site', 'motion', 'nav', 'brand', 'brand-errors', 'brand-list']} rain footer>
+<script is:inline set:html={CASE_HASH}></script>
+<a class="skip" href="#main">skip to the list</a>
+<TopNav here="cases" />
+<main id="main" class="errpage listpage">
+<p class="ln">{C.prompt}</p>
+<h1>{C.h1}</h1>
+<p class="intro">{C.question}</p>
+<p class="intro">{C.list_intro}</p>
+<ol class="items">
+{all.map((c) => <li><a href={`/case/${c.id}/`}><span class="ln">&gt; cat {c.id}.md</span><span class="t" set:html={nwWords(c.data.title)}></span><span class="q">{caseExtras[c.id].description}</span><span class="rec"><span class="gate">{gateWord(c.data.gate)}</span>{causeLabel(c.data.cause)}</span></a></li>)}
+</ol>
+<section class="block" aria-labelledby="more-h">
+<h2 class="lbl" id="more-h">Also</h2>
+<ul class="items more"><li><a href={C.ledger.href}><span class="ln">&gt; {C.ledger.label}</span><span class="q">{C.ledger.text}</span></a></li></ul>
+</section>
+<p class="notadvice">{pages.about.not_advice}</p>
+</main>
+</Base>

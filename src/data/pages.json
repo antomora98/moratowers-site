@@ -29,12 +29,22 @@
   },
   "landing": {
     "lede": "research and writing",
+    "who": {
+      "name": "Antonio Mora",
+      "pitch": "I design AI agents from the first sketch to the last test, and I measure what mine get wrong."
+    },
     "ways": [
       {
         "label": "> ls evals",
         "href": "/evals/",
         "text": "Can AI agents catch a false claim without rejecting a true one?",
         "how": "Each trap has a twin that looks almost the same and is true, and an agent scores only by rejecting the trap and accepting the twin."
+      },
+      {
+        "label": "> cat errors",
+        "href": "/errors/",
+        "text": "What did my AI agents get wrong, and who caught it?",
+        "how": "Every error my AI agents made in this research that was written down: when it came in, when it was found, and who or what found it."
       },
       {
         "label": "> ls cases",
@@ -368,6 +378,10 @@
     {
       "label": "evals",
       "href": "/evals/"
+    },
+    {
+      "label": "errors",
+      "href": "/errors/"
     },
     {
       "label": "rules",

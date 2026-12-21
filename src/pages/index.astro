@@ -5,8 +5,8 @@ import { landing } from '../lib/landing';
 import { pages } from '../lib/pages';
 import { homeLd } from '../lib/jsonld';
 // The landing: the chrome tower m over the rain (src/scripts/glass-scene.js builds it from the icon's outline; a still of its first
-// frame holds its place until the canvas has drawn), under it what the site is ('research and writing'), then the two questions, each with
-// one line on how it is tested. The menu shows from the start.
+// frame holds its place until the canvas has drawn), under it what the site is ('research and writing'), then my name and one line on
+// what I do, then the three ways in (evals, the error log, cases), each with one line. The menu shows from the start.
 const m = pages.meta.landing;
 const l = pages.landing;
 // The still is never wider than 284 CSS px, and about 52vw on phones (glass-scene.js and landing-page.css size it); its
@@ -31,6 +31,7 @@ const still = { srcset: '/img/tower-m-chrome-284.webp 284w, /img/tower-m-chrome-
 </div>
 </header>
 <div class="plain latest">
+<div class="who"><p class="nm">{l.who.name}</p><p class="pitch">{l.who.pitch}</p></div>
 <ul>
 {l.ways.map((w) => <li><a href={w.href} aria-label={`${w.label.replace(/^> /, '')}: ${w.text}`}><span class="ln">{w.label}</span><span class="q">{w.text}</span></a><p>{w.how}</p></li>)}
 </ul>

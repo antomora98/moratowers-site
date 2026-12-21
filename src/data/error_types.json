@@ -1,0 +1,40 @@
+{
+  "intro": "What kind of error each one was. An AI agent sorted the rows into these kinds for this table; the reviewed log has no such grouping. A rule is listed where its own text covers at least one error of that kind; where none does, the cell says so.",
+  "types": [
+    {
+      "label": "A result looked better than it was",
+      "ids": ["E003", "E006", "E007", "E008", "E009", "E023"],
+      "rules": [2, 4, 6, 7]
+    },
+    {
+      "label": "The wrong thing was measured",
+      "ids": ["E014", "E016", "E034", "E039", "E044"],
+      "rules": [1, 8]
+    },
+    {
+      "label": "A claim in the notes or a draft was not true",
+      "ids": ["E004", "E005", "E011", "E013", "E021", "E022", "E025", "E027", "E028", "E031", "E033", "E036", "E037", "E046", "E048", "E049", "E050", "E055"],
+      "rules": [3]
+    },
+    {
+      "label": "A bug in the code",
+      "ids": ["E001", "E010", "E012", "E015", "E017", "E018", "E019", "E026", "E032", "E035", "E038"],
+      "rules": [5]
+    },
+    {
+      "label": "A result that cannot be rebuilt or checked",
+      "ids": ["E040", "E041", "E042", "E043"],
+      "rules": []
+    },
+    {
+      "label": "How the work was run",
+      "ids": ["E020", "E024", "E029", "E030", "E051", "E052", "E053"],
+      "rules": []
+    },
+    {
+      "label": "Withheld",
+      "ids": ["E045", "E047", "E054"],
+      "rules": []
+    }
+  ]
+}
