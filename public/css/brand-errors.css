@@ -168,3 +168,17 @@
     line-height: 16px;
   }
 }
+/* What kind of error: the kind in the first column wraps (it is not a date), with its row numbers under it, dim. */
+.errpage .tw .kinds td:first-child {
+  white-space: normal;
+  min-width: 24ch;
+}
+.errpage .kinds .ids {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--dim);
+}
+.errpage .kinds td.r {
+  white-space: nowrap;
+}

@@ -17,7 +17,8 @@ export const pagesSchema = z.object({
   meta: z.object({ landing: meta, about: meta, cases: meta, story: meta, rules: meta, evals: meta, notfound: meta }),
   // lede is the landing's line under the mark. ways: the two questions, each a command, its question and one line on
   // how it is tested (how), every sentence copied from an inner page.
-  landing: z.object({ lede: text, ways: z.array(z.object({ label: text, href: z.string().startsWith('/'), text, how: text })).min(1) }),
+  // who: my name and one line on what I do (from About), over the ways.
+  landing: z.object({ lede: text, who: z.object({ name: text, pitch: text }), ways: z.array(z.object({ label: text, href: z.string().startsWith('/'), text, how: text })).min(1) }),
   about: z.object({
     // lines: who I am, one paragraph each. ways: the two ways on, a command and its question each.
     lines: z.array(text).min(1),
@@ -51,8 +52,7 @@ export const pagesSchema = z.object({
     skills: z.record(z.string(), z.object({ name: text, href: z.string().url() })),
     taught: z.record(z.string(), text),
   }),
-  // The text of the old /evals/ list page. /evals/ now forwards to the first eval card (evals.astro), so nothing shows
-  // this; it is kept until Antonio says where its approved lines go.
+  // The /evals/ list page (evals.astro): its prompt, heading and intro, then the eval cards, then these items.
   evals: z.object({
     prompt: text, h1: text, intro: z.array(text).min(1),
     items: z.array(z.object({ label: text, href, text })).min(1),

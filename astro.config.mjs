@@ -6,9 +6,7 @@ import sitemap from '@astrojs/sitemap';
 // and preloads, which a meta policy does not cover. scripts/cspcheck.mjs checks the tag on every built page.
 const SITE = 'https://moratowers.dev';
 
-const DRAFTS = [
-  '/evals/',
-];
+const DRAFTS = [];
 export default defineConfig({
   site: SITE,
   trailingSlash: 'always',

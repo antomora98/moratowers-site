@@ -1,0 +1,58 @@
+/* The /evals/ and /case/ list pages: the error log's column (brand-errors.css), with one link per item: its command,
+   title, one line and its record. The same four sizes as the error log: 12, 13, 16 and 36 px, plus the 22 px title of
+   the landing's ways. */
+.listpage .items {
+  list-style: none;
+  padding: 0;
+  margin: 32px 0 0;
+}
+.listpage .items > li + li {
+  margin-top: 8px;
+}
+.listpage .items a {
+  display: grid;
+  row-gap: 6px;
+  padding: 12px 1ch;
+  margin: 0 -1ch;
+  transition: background-color var(--t-soft) var(--ease-soft);
+}
+.listpage .items a:hover,
+.listpage .items a:focus-visible {
+  background: var(--card);
+}
+.listpage .items .ln {
+  color: var(--chrome);
+}
+.listpage .items .t {
+  font: 400 22px / 30px var(--serif);
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+.listpage .items .q {
+  max-width: 62ch;
+  font: 400 16px / 24px var(--sans);
+  color: var(--chrome);
+  text-wrap: pretty;
+}
+.listpage .items .rec {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2ch;
+  font: 400 12px / 16px var(--mono);
+  letter-spacing: .04em;
+  color: var(--dim);
+}
+.listpage .items .gate {
+  color: var(--label);
+}
+.listpage .items.more {
+  margin-top: 16px;
+}
+.listpage .endprompt {
+  margin-top: 48px;
+}
+.listpage .notadvice {
+  margin-top: 48px;
+  font: 400 13px / 20px var(--mono);
+  color: var(--dim);
+}

@@ -119,3 +119,31 @@ html {
 .bar .motion {
   display: none !important;
 }
+/* Six menu words do not fit beside the wordmark on a phone. Under 490 px the menu takes two rows: the wordmark, then
+   the six words spread across the width. --nav-h grows with it, so scroll padding and the sticky parts below follow. */
+@media (max-width: 489px) {
+  :root {
+    --nav-h: calc(4 * var(--cell-h));
+  }
+  .topnav {
+    flex-wrap: wrap;
+    align-content: stretch;
+    gap: 0;
+    padding-inline: 12px;
+  }
+  .topnav .home {
+    height: calc(2 * var(--cell-h));
+    font-size: 18px;
+  }
+  .topnav .links {
+    width: 100%;
+    height: calc(2 * var(--cell-h));
+    justify-content: space-between;
+    gap: 0;
+  }
+  .topnav .links a {
+    min-width: 0;
+    padding: 0;
+    font-size: 13px;
+  }
+}

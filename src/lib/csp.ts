@@ -1,7 +1,6 @@
 import { GOATCOUNTER_CODE } from '../config';
 
-// The content security policy, delivered as a <meta> tag because GitHub Pages sets no headers. Base.astro and the
-// /case/ redirect write it as the first element of the head, so it governs every stylesheet, preload and script on
+// The content security policy, delivered as a <meta> tag because GitHub Pages sets no headers. Base.astro writes it as the first element of the head, so it governs every stylesheet, preload and script on
 // the page. (Astro's own CSP option writes the tag at the end of the head, after the stylesheets and preloads, so it
 // is off; see astro.config.mjs.) The inline scripts are is:inline, not processed by Astro, and their sha256 hashes are
 // listed below; the one script Astro bundles, the chrome mark (src/scripts/), loads as a same-origin file from
@@ -13,8 +12,7 @@ const SCRIPT_HASHES = [
   'sha256-xu+cL2Kg4vX6DHnAPuOf3AK5kgxE2XU5UFwzOyUjYNY=', // MOTION_PLAIN: About, Story, the cases
   'sha256-4z6dXYjnHVHxnjVllUPB3c6XjI7E+SQX1qohtJQHH6I=', // MOTION_LANDING: the landing
   'sha256-MSn8RKOcdayyMVMKbxP8mhsazDo9hWofkpnSVQsYbIo=', // MOTION_RULES: Rules
-  'sha256-eJOh0TP+0fUG7bBfGpI8L/H9EY3/r4TWUxfUgYGsDKQ=', // CASE_REDIRECT: /case/
-  'sha256-UppCKS2Tfjo/yLeBUqRHSlaSWKjBBvr95BNHsGMAP/E=', // EVALS_REDIRECT: /evals/
+  'sha256-oximcXk15BOTJ30XFpL5TGOPYKa1/VpXNUGqAPHHHmQ=', // CASE_HASH: /case/
   ...(GOATCOUNTER_CODE ? ['sha256-+uyItYcpIsRQhh5M70YiRL1TrkX92JLv7PlPFxuP8ow='] : []), // Base.astro: the GoatCounter loader
 ];
 export const CSP = [
@@ -28,8 +26,7 @@ export const CSP = [
   "form-action 'none'",
   "object-src 'none'",
   ['script-src', "'self'", ...SCRIPT_HASHES.map((h) => `'${h}'`)].join(' '),
-  // No <style> element anywhere; the HTML style attributes (the figures' fills and strokes, the /case/ redirect page,
-  // and those three.js and the scripts set) are allowed by 'unsafe-inline' on style-src-attr only.
+  // No <style> element anywhere; the HTML style attributes (the figures' fills and strokes, and those three.js and the scripts set) are allowed by 'unsafe-inline' on style-src-attr only.
   "style-src 'self'",
   "style-src-attr 'unsafe-inline'",
 ].join('; ');

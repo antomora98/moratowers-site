@@ -376,10 +376,24 @@ html[data-splash] .hero .lede .lq {
   margin-top: 40px;
   padding-bottom: 0;
 }
+.latest .who {
+  margin-bottom: 40px;
+}
+.latest .nm {
+  font: 400 22px / 30px var(--serif);
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+.latest .pitch {
+  margin-top: 8px;
+  max-width: 40em;
+  font: 400 16px / 24px var(--serif);
+  color: var(--chrome);
+}
 .latest ul {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px 64px;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px 48px;
 }
 .latest a {
   display: block;
@@ -431,5 +445,11 @@ html[data-splash] .hero .lede .lq {
   }
   .latest ul {
     grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 640px) and (max-width: 899px) {
+  .latest ul {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 }

@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import TopNav from '../components/TopNav.astro';
 import { z } from 'astro/zod';
 import rawErrors from '../data/errors.json';
+import rawTypes from '../data/error_types.json';
 import { text } from '../lib/schema';
 import { nwDates } from '../lib/site';
 // The error log: every agent error written down in the research, one row each, from the private log's errors.csv
@@ -87,12 +88,22 @@ const groups = [
   { id: 'pre', label: `Caught before shipping: ${pre}`, rows: rows.filter((r) => r.stage === 'pre_ship') },
   { id: 'shipped', label: `Shipped: ${shipped}`, rows: rows.filter((r) => r.stage === 'shipped') },
 ];
+// What kind of error: an agent's grouping of the rows (error_types.json), with the rules whose text covers each kind. Every row
+// is in exactly one kind, so a new row fails the build until it is placed.
+const T = z.object({
+  intro: text,
+  types: z.array(z.object({ label: text, ids: z.array(z.string().regex(/^E\d{3}$/)).min(1), rules: z.array(z.number().int().min(1).max(8)) }).strict()).min(1),
+}).strict().parse(rawTypes);
+const placed = T.types.flatMap((t) => t.ids);
+if (new Set(placed).size !== placed.length) throw new Error('errors: a row is in more than one kind');
+if (placed.length !== n || rows.some((r) => !placed.includes(r.id))) throw new Error('errors: the kinds do not cover every row once');
+if (T.types.some((t) => t.label === 'Withheld' && t.ids.some((id) => rows.find((r) => r.id === id)?.text !== 'withheld'))) throw new Error('errors: a kind called Withheld holds a row that is not');
 const title = 'Error log';
 ---
 <Base title={`${title} | moratowers`} ogTitle={title} description="Every error my AI agents made in this research that was written down, found between February and November 2026: when each came in, when it was found, and who found it." path="/errors/"
   fonts={['geist-serif-400', 'geist-mono-400']} styles={['site', 'motion', 'nav', 'brand', 'brand-errors']} rain footer>
 <a class="skip" href="#main">skip to the log</a>
-<TopNav here="post" />
+<TopNav here="errors" />
 <main id="main" class="errpage">
 <p class="ln"><a href="/errors.csv">&gt; cat errors.csv</a><span class="sep" aria-hidden="true"> · </span><a href="/errors-codebook.txt">&gt; cat errors-codebook.txt</a></p>
 <h1>{title}</h1>
@@ -102,6 +113,15 @@ const title = 'Error log';
 <p class="intro">{withheld} rows are withheld: they come from work that is not public yet. They stay in every count.</p>
 <p class="intro">It is a count, not a rate: it lists the errors that were written down, not how many were made.</p>
 <p class="intro">An AI agent built the log from the project's records, re-reading each date from its source. A separate agent reviewed it and recomputed every count. I asked for it.</p>
+
+<section class="block" aria-labelledby="kind-h">
+<h2 class="lbl" id="kind-h">What kind of error</h2>
+<p class="note">{T.intro}</p>
+<div class="tw"><table class="kinds">
+<thead><tr><th>kind</th><th>errors</th><th>rules</th></tr></thead>
+<tbody>{T.types.map((t) => <tr><td>{t.label}<span class="ids">{t.ids.map((id, k) => <>{k > 0 && ' '}<a href={`#${id}`}>{id}</a></>)}</span></td><td>{t.ids.length}</td><td class="r">{t.rules.length ? <a href="/rules/">{t.rules.join(', ')}</a> : t.label === 'Withheld' ? 'not shown' : 'none yet'}</td></tr>)}</tbody>
+</table></div>
+</section>
 
 <section class="block" aria-labelledby="by-h">
 <h2 class="lbl" id="by-h">Who found them</h2>
