@@ -54,6 +54,7 @@ export const pagesSchema = z.object({
   }),
   // The /evals/ list page (evals.astro): its prompt, heading and intro, then the eval cards, then these items.
   evals: z.object({
+    run: z.object({ h: text, text, cmd: z.string(), label: text, href: z.string().url() }),
     prompt: text, h1: text, intro: z.array(text).min(1),
     items: z.array(z.object({ label: text, href, text })).min(1),
     end: z.object({ label: text, href: z.string().startsWith('/') }),
