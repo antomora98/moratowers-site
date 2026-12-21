@@ -22,6 +22,12 @@ for (const { entry } of all) if (!evalExtras[entry.id]) throw new Error(`${entry
 <ol class="items">
 {all.map(({ entry, question }) => <li><a href={`/evals/${entry.id}/`}><span class="ln">&gt; cat {entry.id}.md</span><span class="t" set:html={nwWords(entry.data.title)}></span><span class="q">{question}</span><span class="rec"><span class="gate">{entry.data.verdict}</span>{evalExtras[entry.id].word}</span></a></li>)}
 </ol>
+<section class="block" aria-labelledby="run-h">
+<h2 class="lbl" id="run-h">{E.run.h}</h2>
+<p class="note">{E.run.text}</p>
+<p class="cmd"><code>{E.run.cmd}</code></p>
+<p class="note"><a href={E.run.href}>&gt; {E.run.label}</a></p>
+</section>
 <section class="block" aria-labelledby="more-h">
 <h2 class="lbl" id="more-h">Also</h2>
 <ul class="items more">

@@ -531,6 +531,14 @@ html[data-motion=on] .dw-figure.pending .label {
   width: 1ch;
   text-align: center;
 }
+/* The drawn number, its rest and, on an eval page, the checked line are for the eye (aria-hidden), one character per cell. A copy takes the
+   screen-reader sentence instead, so it does not come out as "+ 0 . 4 8" with a line per character. */
+.number .cells,
+.number .rest,
+.evalcase .number .match {
+  -webkit-user-select: none;
+  user-select: none;
+}
 .number .match {
   white-space: nowrap;
 }
