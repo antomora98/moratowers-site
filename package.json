@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/contentlint.mjs && node scripts/cspcheck.mjs && node scripts/pagecheck.mjs",
+    "build": "astro build && node scripts/contentlint.mjs && node scripts/cspcheck.mjs && node scripts/pagecheck.mjs && node scripts/sitelint.mjs",
+    "test": "node --test scripts/sitelint.test.mjs",
     "preview": "astro preview",
     "firewall": "node scripts/firewall.mjs",
     "prepare": "git config core.hooksPath .githooks || true"
@@ -14,5 +15,10 @@
     "@astrojs/rss": "4.0.19",
     "@astrojs/sitemap": "3.7.4",
     "astro": "7.3.5"
+  },
+  "devDependencies": {
+    "css-select": "6.0.0",
+    "css-tree": "3.2.1",
+    "htmlparser2": "12.0.0"
   }
 }
