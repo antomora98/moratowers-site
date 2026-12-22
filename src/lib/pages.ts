@@ -55,12 +55,12 @@ export const pagesSchema = z.object({
   // The /evals/ list page (evals.astro): its prompt, heading and intro, then the eval cards, then these items.
   evals: z.object({
     run: z.object({ h: text, before: text, hub: link, text, cmd: z.string(), label: text, href: z.string().url() }),
-    prompt: text, h1: text, intro: z.array(text).min(1),
+    prompt: text, h1: text, parts: text, intro: z.array(text).min(1),
     items: z.array(z.object({ label: text, href, text })).min(1),
     end: z.object({ label: text, href: z.string().startsWith('/') }),
   }),
   // The vet-bench post's line under its title: where the open environment is published (vet-bench.astro).
-  vet_bench: z.object({ env: z.object({ before: text, hub: link, middle: text, repo: link, after: text }) }),
+  vet_bench: z.object({ by: z.object({ before: text, label: text, href: text }), env: z.object({ before: text, hub: link, middle: text, repo: link, after: text }) }),
   notfound: z.object({ h1: text, back: text }),
   case: z.object({ audit: z.array(text), audit_label: text }),
 });

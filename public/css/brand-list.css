@@ -6,6 +6,12 @@
   padding: 0;
   margin: 32px 0 0;
 }
+.listpage .parts {
+  margin-top: 40px;
+}
+.listpage .parts + .items {
+  margin-top: 8px;
+}
 .listpage .items > li + li {
   margin-top: 8px;
 }
