@@ -28,20 +28,24 @@ interface Props {
   fontFaces?: boolean;
   // schema.org structured data for this page (src/lib/jsonld.ts), printed as a JSON-LD data block.
   jsonld?: object;
+  // This page's own share card, 1200x630, in public/. Without one, the site's card.
+  card?: { src: string; alt: string };
   // The footer (WordFooter.astro): on every page but the landing and the 404.
   footer?: boolean;
 }
-const { title, ogTitle, description, path, canonical = true, htmlAttrs = {}, bodyClass, motion = 'plain', fonts = [], styles, rain = false, preloads = [], jsonld, fontFaces = true, footer = false } = Astro.props;
+const { title, ogTitle, description, path, canonical = true, htmlAttrs = {}, bodyClass, motion = 'plain', fonts = [], styles, rain = false, preloads = [], jsonld, fontFaces = true, footer = false, card: ownCard } = Astro.props;
 const shareTitle = ogTitle ?? title;
 const url = new URL(path, Astro.site).href;
 const MOTION = { plain: MOTION_PLAIN, landing: MOTION_LANDING, rules: MOTION_RULES };
 // The share card: the chrome tower m over faint characters, with the landing's line under it (2026-11-22).
 // Its text is fixed in the image, so the alt text is fixed too; when that text changes, render a
 // new card and ship it under a new name, og-v5.png (X caches a card for about 7 days).
-const card = {
-  src: new URL('/og-v5.png', Astro.site).href,
+const siteCard = {
+  src: '/og-v5.png',
   alt: 'The moratowers mark, a chrome letter m built of three towers, over faint falling characters on a dark background. Under it: research and writing.',
 };
+const card = ownCard ?? siteCard;
+const cardUrl = new URL(card.src, Astro.site).href;
 ---
 <!doctype html>
 <html lang="en" {...htmlAttrs}>
@@ -68,14 +72,14 @@ const card = {
     <meta property="og:title" content={shareTitle} />
     {description && <meta property="og:description" content={description} />}
     {canonical && <meta property="og:url" content={url} />}
-    <meta property="og:image" content={card.src} />
+    <meta property="og:image" content={cardUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={card.alt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={shareTitle} />
     {description && <meta name="twitter:description" content={description} />}
-    <meta name="twitter:image" content={card.src} />
+    <meta name="twitter:image" content={cardUrl} />
     <meta name="twitter:image:alt" content={card.alt} />
     {jsonld && <script is:inline type="application/ld+json" set:html={ldText(jsonld)} />}
     {motion && <script is:inline set:html={MOTION[motion]} />}

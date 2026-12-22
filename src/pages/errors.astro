@@ -117,7 +117,7 @@ const title = 'Error log';
 <section class="block" aria-labelledby="kind-h">
 <h2 class="lbl" id="kind-h">What kind of error</h2>
 <p class="note">{T.intro}</p>
-<div class="tw"><table class="kinds">
+<div class="tw" tabindex="0" role="group" aria-label="table, scrolls sideways"><table class="kinds">
 <thead><tr><th>kind</th><th>errors</th><th>rules</th></tr></thead>
 <tbody>{T.types.map((t) => <tr><td>{t.label}<span class="ids">{t.ids.map((id, k) => <>{k > 0 && ' '}<a href={`#${id}`}>{id}</a></>)}</span></td><td>{t.ids.length}</td><td class="r">{t.rules.length ? <a href="/rules/">{t.rules.join(', ')}</a> : t.label === 'Withheld' ? 'not shown' : 'none yet'}</td></tr>)}</tbody>
 </table></div>
@@ -136,7 +136,7 @@ const title = 'Error log';
 
 <section class="block" aria-labelledby="era-h">
 <h2 class="lbl" id="era-h">By period</h2>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="group" aria-label="table, scrolls sideways"><table>
 <thead><tr><th>period</th><th>errors</th><th>caught before shipping</th><th>found by a check or reviewer</th><th>median days to find</th><th>longest</th></tr></thead>
 <tbody>{eras.map((x) => <tr><td set:html={nwDates(x.span)}></td><td>{x.n}</td><td>{x.pre}</td><td>{x.share}</td><td>{x.med}</td><td>{x.max}</td></tr>)}</tbody>
 </table></div>
