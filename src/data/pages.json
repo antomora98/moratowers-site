@@ -56,13 +56,14 @@
   },
   "about": {
     "lines": [
-      "I grew up in Quito, Ecuador, a city in the Andes. I came to the United States to study, and I stayed.",
-      
-      "I studied computer science and business, then earned an MBA.",
-      "I build AI agents for a living. An agent sounds just as sure when it is wrong, so I measure what mine do.",
-      "On this site I test my own ideas. One agent builds and a different one checks. The agents write most of the code.",
-      "I lift, I play golf, and I read philosophy and theology.",
-      "I am grateful to God and to the people who helped me."
+      "I grew up in Quito, Ecuador, a city in the Andes. I always wanted to study abroad, and I got a great opportunity to do it in the United States. I came to study, and I stayed. I studied computer science and business, and then earned an MBA.",
+      "I build AI agents for a living. An agent sounds just as sure when it is wrong, so reading the answer isn't enough. I have to check it, and most of what you'll find here is about how I do that.",
+      "This site is what I work on in my own time, for an hour or two a day. It started in December 2025 with a question: were the trading bots in my feed real, and could an AI trade better than me? I built one to find out, and then I kept testing ideas. I have audited 53 of them, and none has shown a durable edge yet.",
+      "I keep at it because I love this technology. It amplifies what I can do, and I want to make great things with it.",
+      "My agents and I got fooled more than once along the way, so I started writing down how it happened. Some of those mistakes became a benchmark called vet-bench. It tests whether an AI agent can catch a false claim without also rejecting a true one.",
+      "The agents write most of the code. One builds and a different one checks. My part is deciding what to test next, and asking what could go wrong before it does.",
+      "The hard part is patience. I want the answer right away, and it only comes once there is enough data.",
+      "Away from the computer I lift, I play golf, and I read philosophy and theology. I'm grateful to God and to the people who helped me."
     ],
     "ways": [
       {
@@ -175,53 +176,14 @@
   ],
   "story": {
     "sections": [
-      {
-        "h": "Why I built a bot",
-        "sub": "December 2025",
-        "from": 1,
-        "to": 1
-      },
-      {
-        "h": "The paper trades",
-        "sub": "March 2026",
-        "from": 2,
-        "to": 2
-      },
-      {
-        "h": "Builders and checkers",
-        "sub": "August to October 2026",
-        "from": 3,
-        "to": 4
-      },
-      {
-        "h": "How I work with the agents",
-        "sub": "February to August 2026",
-        "from": 5,
-        "to": 8
-      },
-      {
-        "h": "The sports bot",
-        "sub": "live, March to July 2026",
-        "from": 9,
-        "to": 9
-      },
-      {
-        "h": "The method becomes a test",
-        "sub": "November 2026",
-        "from": 10,
-        "to": 12
-      },
-      {
-        "h": "Where it stands",
-        "sub": "the audit's snapshot, 2026-10-17",
-        "from": 13,
-        "to": 14
-      },
-      {
-        "h": "About this site",
-        "from": 15,
-        "to": 17
-      }
+      {"h": "Why I built a bot", "sub": "December 2025", "from": 1, "to": 3},
+      {"h": "The paper trades", "sub": "March 2026", "from": 4, "to": 7},
+      {"h": "The sports bot", "sub": "live, March to July 2026", "from": 8, "to": 11},
+      {"h": "How I work with the agents", "sub": "February to August 2026", "from": 12, "to": 17},
+      {"h": "Builders and checkers", "sub": "August to October 2026", "from": 18, "to": 22},
+      {"h": "The method becomes a test", "sub": "November 2026", "from": 23, "to": 26},
+      {"h": "Where it stands", "sub": "the audit's snapshot, 2026-10-17", "from": 27, "to": 29},
+      {"h": "About this site", "from": 30, "to": 32}
     ],
     "timeline_label": "timeline",
     "ledgers": {
