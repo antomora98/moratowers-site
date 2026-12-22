@@ -8,6 +8,10 @@ import { getEvals, nwWords } from '../lib/site';
 // like the error log.
 const m = pages.meta.evals;
 const E = pages.evals;
+// The write-up comes first, since the four cards under it are parts of it; the other pages and repositories come last.
+const lead = E.items.filter((it) => it.href === '/vet-bench/');
+const also = E.items.filter((it) => it.href !== '/vet-bench/');
+if (lead.length !== 1) throw new Error('evals: expected one /vet-bench/ item in pages.json');
 const all = await getEvals();
 for (const { entry } of all) if (!evalExtras[entry.id]) throw new Error(`${entry.id}: no entry in evals.json`);
 ---
@@ -19,19 +23,22 @@ for (const { entry } of all) if (!evalExtras[entry.id]) throw new Error(`${entry
 <p class="ln">{E.prompt}</p>
 <h1>{E.h1}</h1>
 {E.intro.map((p) => <p class="intro">{p}</p>)}
+<ul class="items more">
+{lead.map((it) => <li><a href={it.href}><span class="ln">&gt; {it.label}</span><span class="t">The full write-up</span><span class="q">{it.text}</span></a></li>)}
+</ul>
 <ol class="items">
 {all.map(({ entry, question }) => <li><a href={`/evals/${entry.id}/`}><span class="ln">&gt; cat {entry.id}.md</span><span class="t" set:html={nwWords(entry.data.title)}></span><span class="q">{question}</span><span class="rec"><span class="gate">{entry.data.verdict}</span>{evalExtras[entry.id].word}</span></a></li>)}
 </ol>
 <section class="block" aria-labelledby="run-h">
 <h2 class="lbl" id="run-h">{E.run.h}</h2>
 <p class="note">{E.run.before}<a href={E.run.hub.href}>{E.run.hub.label}</a>{E.run.text}</p>
-<p class="cmd"><code>{E.run.cmd}</code></p>
+<p class="cmd" tabindex="0" role="group" aria-label="command"><code>{E.run.cmd}</code></p>
 <p class="note"><a href={E.run.href}>&gt; {E.run.label}</a></p>
 </section>
 <section class="block" aria-labelledby="more-h">
 <h2 class="lbl" id="more-h">Also</h2>
 <ul class="items more">
-{E.items.map((it) => <li><a href={it.href}><span class="ln">&gt; {it.label}</span><span class="q">{it.text}</span></a></li>)}
+{also.map((it) => <li><a href={it.href}><span class="ln">&gt; {it.label}</span><span class="q">{it.text}</span></a></li>)}
 </ul>
 </section>
 <p class="ln endprompt"><a href={E.end.href}>{E.end.label}</a></p>

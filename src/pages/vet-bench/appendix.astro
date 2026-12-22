@@ -13,7 +13,7 @@ const heads = md.match(/<h2 id="[^"]*">A\d+\./g) ?? [];
 if (heads.length !== 19) throw new Error(`vet-bench appendix: expected 19 sections, found ${heads.length}`);
 const html = md
   .replace(/<h2 id="[^"]*">A(\d+)\./g, (_, n) => `<h2 id="a${n}">A${n}.`)
-  .replaceAll('<table>', '<div class="tw"><table>')
+  .replaceAll('<table>', '<div class="tw" tabindex="0" role="group" aria-label="table, scrolls sideways"><table>')
   .replaceAll('</table>', '</table></div>');
 const plain = title.replace(/<[^>]+>/g, '');
 ---

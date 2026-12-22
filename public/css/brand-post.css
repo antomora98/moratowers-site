@@ -153,3 +153,67 @@
   margin-top: 48px;
   color: var(--chrome);
 }
+/* The summary's run-in labels, each on its own line, in mono like the site's other labels; ink, since one of them states the result. */
+.postpage .prose > blockquote:first-of-type li > strong:first-child {
+  display: block;
+  font: 400 13px / 24px var(--mono);
+  color: var(--ink);
+}
+/* The list of sections under the summary: two columns, one on a phone. */
+.postpage .toc {
+  margin: 24px 0 0;
+  max-width: 62ch;
+}
+.postpage .toc .lbl {
+  margin: 0;
+  font: 400 12px / 16px var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+.postpage .prose .toc ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: 24px;
+}
+.postpage .prose .toc li {
+  margin: 0;
+  break-inside: avoid;
+}
+.postpage .prose .toc li a {
+  display: block;
+  padding: 4px 0;
+  font: 400 13px / 16px var(--mono);
+  color: var(--chrome);
+}
+.postpage .prose .toc li a:hover,
+.postpage .prose .toc li a:focus-visible {
+  color: var(--ink);
+}
+@media (max-width: 480px) {
+  .postpage .prose .toc ul {
+    columns: 1;
+  }
+}
+/* The line that differs between a trap and its twin: the file name that changed is in ink, the rest is not. */
+.postpage .diff {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  max-width: 62ch;
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--edge);
+}
+.postpage .prose .diff code {
+  overflow-wrap: normal;
+  color: var(--dim);
+}
+.postpage .diff .k {
+  color: var(--chrome);
+}
+.postpage .diff mark {
+  background: none;
+  color: var(--ink);
+}

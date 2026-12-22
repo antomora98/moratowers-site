@@ -4,11 +4,13 @@ import TopNav from '../components/TopNav.astro';
 import * as post from '../posts/vet-bench.md';
 import { chart } from '../lib/charts';
 import { pages } from '../lib/pages';
+import { postLd } from '../lib/jsonld';
 // The vet-bench post: src/posts/vet-bench.md is the write-up copied from its source (one spend sentence left out, as
 // the site carries no money, the figure's caption shortened for the site's chart, and the figure's image line left out),
-// rendered by Astro's Markdown. Two things are changed in the HTML, never in the words: the site's own chart of the
-// benchmark scores (src/lib/charts.ts, drawn at two widths, with its screen-reader table) goes in above the post's
-// caption, which becomes the chart's caption; and each table sits in a box that scrolls on its own.
+// rendered by Astro's Markdown. Three things are changed in the HTML, never in the words: the site's own chart of the
+// benchmark scores (src/lib/charts.ts, drawn at two widths, with its screen-reader table) goes in under the
+// summary with the post's caption as its own; each table sits in a box that scrolls on its own (and takes the keyboard's focus, so it can be scrolled without a mouse); and a list
+// of the post's sections goes in under its summary.
 const fig = chart('pilot');
 const md = await post.compiledContent();
 const title = (md.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) ?? [])[1];
@@ -22,7 +24,7 @@ const figCap = (c: string) => {
   return text;
 };
 const html = md
-  .replaceAll('<table>', '<div class="tw"><table>')
+  .replaceAll('<table>', '<div class="tw" tabindex="0" role="group" aria-label="table, scrolls sideways"><table>')
   .replaceAll('</table>', '</table></div>');
 // Each appendix reference in the text (A1 to A19) becomes a link to its section on the appendix page. Words are not
 // changed: only text between tags is touched, and never inside code or an existing link.
@@ -31,23 +33,42 @@ const withLinks = html.split(/(<[^>]+>)/).map((part) => {
   if (part.startsWith('<')) { if (/^<(code|a)[\s>]/.test(part)) skip++; else if (/^<\/(code|a)>/.test(part)) skip--; return part; }
   return skip ? part : part.replace(/\bA(1[0-9]|[1-9])\b/g, (_, n) => `<a href="/vet-bench/appendix/#a${n}">A${n}</a>`);
 }).join('');
-// The chart goes in last, so the two steps above do not touch its table or its text.
-const linked = withLinks.replace(FIG, (_, cap) => `<figure class="chart scores">${fig.wide}${fig.narrow}<figcaption class="chart-cap"><span class="f">fig. 1</span> ${figCap(cap)}</figcaption>${fig.table}</figure>`);
-if (!linked.includes('<figure class="chart scores">')) throw new Error('vet-bench: the chart was not placed');
+// The chart is built last, so the two steps above do not touch its table or its text.
+const cap = (withLinks.match(/<p><em>(Figure\.[\s\S]*?)<\/em><\/p>/) ?? [])[1];
+if (!cap) throw new Error('vet-bench: the figure caption was lost');
+const figure = `<figure class="chart scores">${fig.wide}${fig.narrow}<figcaption class="chart-cap"><span class="f">fig. 1</span> ${figCap(cap)}</figcaption>${fig.table}</figure>`;
+const words = withLinks.replace(FIG, '');
 // One line of the site's own under the title: where the open environment is published (pages.json vet_bench.env).
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const env = pages.vet_bench.env;
 const envLine = `<p class="envline">${esc(env.before)}<a href="${esc(env.hub.href)}">${esc(env.hub.label)}</a>${esc(env.middle)}<a href="${esc(env.repo.href)}">${esc(env.repo.label)}</a>${esc(env.after)}</p>`;
-const withEnv = linked.replace(/<\/h1>/, `</h1>${envLine}`);
-if (!withEnv.includes('class="envline"')) throw new Error('vet-bench: the environment line was not placed');
+const linked = words.replace(/<\/h1>/, `</h1>${envLine}`);
+if (!linked.includes('class="envline"')) throw new Error('vet-bench: the environment line was not placed');
+// Under the summary (the post's first quote block): the list of the post's sections, so a reader can jump to one, then the
+// chart, so the result is seen near the words that state it.
+const cut = linked.indexOf('</blockquote>') + '</blockquote>'.length;
+const sections = post.getHeadings().filter((h) => h.depth === 2);
+if (cut > linked.indexOf('<h2') || !sections.length) throw new Error('vet-bench: no summary before the first section');
 const plain = title.replace(/<[^>]+>/g, '');
+// The share card: its text is fixed in the image. When that text changes, ship a new card under a new name.
+const CARD_ALT = 'Can an AI agent turn down a wrong claim and still accept a true one? Did not pass (1 of 2 tests). A chart of three pair scores under the Opus 4.8 grader against a coin flip at 0.25: Opus 0.82, Sonnet 0.68, Haiku 0.34.';
+const description = 'A pre-registered pilot benchmark: can an AI agent turn down a wrong claim and still accept a true one? It passed one of its two registered tests.';
 ---
-<Base title={`${plain} | moratowers`} ogTitle={plain} description="A pre-registered pilot benchmark: can an AI agent turn down a wrong claim and still accept a true one? It passed one of its two registered tests." path="/vet-bench/" fonts={['geist-serif-400', 'geist-mono-400']}
+<Base title={`${plain} | moratowers`} ogTitle={plain} description={description} path="/vet-bench/" jsonld={postLd('vet-bench', plain, description)}
+  card={{ src: '/og-vet-bench-v1.png', alt: CARD_ALT }} fonts={['geist-serif-400', 'geist-mono-400']}
   styles={['site', 'motion', 'nav', 'brand', 'brand-post', 'charts']} rain footer>
 <a class="skip" href="#main">skip to the text</a>
 <TopNav here="post" />
 <main id="main" class="postpage">
 <p class="ln">&gt; cat vet-bench.md</p>
-<article class="prose" set:html={withEnv}></article>
+<article class="prose">
+<Fragment set:html={linked.slice(0, cut)} />
+<nav class="toc" aria-labelledby="toc-h">
+<p class="lbl" id="toc-h">On this page</p>
+<ul>{sections.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+</nav>
+<Fragment set:html={figure} />
+<Fragment set:html={linked.slice(cut)} />
+</article>
 </main>
 </Base>
