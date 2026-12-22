@@ -24,7 +24,7 @@ for (const { entry } of all) if (!evalExtras[entry.id]) throw new Error(`${entry
 </ol>
 <section class="block" aria-labelledby="run-h">
 <h2 class="lbl" id="run-h">{E.run.h}</h2>
-<p class="note">{E.run.text}</p>
+<p class="note">{E.run.before}<a href={E.run.hub.href}>{E.run.hub.label}</a>{E.run.text}</p>
 <p class="cmd"><code>{E.run.cmd}</code></p>
 <p class="note"><a href={E.run.href}>&gt; {E.run.label}</a></p>
 </section>

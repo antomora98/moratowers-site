@@ -51,7 +51,8 @@
 .postpage .prose p {
   margin: 16px 0 0;
 }
-.postpage .prose h1 + p {
+.postpage .prose h1 + p,
+.postpage .prose h1 + .envline + p {
   margin-top: 8px;
   font: 400 13px / 16px var(--mono);
   color: var(--dim);
@@ -98,19 +99,19 @@
 .postpage .prose blockquote > :first-child {
   margin-top: 0;
 }
-.postpage .prose h1 + p + blockquote {
+.postpage .prose > blockquote:first-of-type {
   margin: 24px 0 0;
   padding: 16px;
   background: var(--card);
   border: 1px solid var(--edge);
 }
-.postpage .prose h1 + p + blockquote > p:first-child {
+.postpage .prose > blockquote:first-of-type > p:first-child {
   font: 400 12px / 16px var(--mono);
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--label);
 }
-.postpage .prose h1 + p + blockquote li {
+.postpage .prose > blockquote:first-of-type li {
   color: var(--ink);
 }
 /* Tables scroll inside their own box, never the page. */

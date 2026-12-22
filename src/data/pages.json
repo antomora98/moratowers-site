@@ -304,10 +304,21 @@
       "1": "A fill model built on price candles predicted that almost every order would fill. Few did."
     }
   },
+  "vet_bench": {
+    "env": {
+      "before": "The seven public pairs run as an open environment in Verifiers, Prime Intellect's framework for evals and RL. It is on ",
+      "hub": { "label": "their Environments Hub", "href": "https://app.primeintellect.ai/dashboard/environments/moratowers/vet-bench" },
+      "middle": " and on ",
+      "repo": { "label": "GitHub", "href": "https://github.com/moratowers/vet-bench" },
+      "after": "."
+    }
+  },
   "evals": {
     "run": {
       "h": "Run it yourself",
-      "text": "The seven public pairs run as an open environment. This checks every task's folder and rubric without calling a model; the repository's quickstart gives the full run.",
+      "before": "The seven public pairs run as an open Verifiers environment, published on ",
+      "hub": { "label": "Prime Intellect's Environments Hub", "href": "https://app.primeintellect.ai/dashboard/environments/moratowers/vet-bench" },
+      "text": ". This checks every task's folder and rubric without calling a model; the repository's quickstart gives the full run.",
       "cmd": "uv run vf-validate vet-bench --only-gold --runtime.type subprocess",
       "label": "the quickstart",
       "href": "https://github.com/moratowers/vet-bench#quickstart"
