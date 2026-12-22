@@ -318,7 +318,7 @@
       "h": "Run it yourself",
       "before": "The seven public pairs run as an open Verifiers environment, published on ",
       "hub": { "label": "Prime Intellect's Environments Hub", "href": "https://app.primeintellect.ai/dashboard/environments/moratowers/vet-bench" },
-      "text": ". This checks every task's folder and rubric without calling a model; the repository's quickstart gives the full run.",
+      "text": ". After installing from the repository's quickstart, this checks every task's folder and rubric without calling a model; the quickstart also gives the full run.",
       "cmd": "uv run vf-validate vet-bench --only-gold --runtime.type subprocess",
       "label": "the quickstart",
       "href": "https://github.com/moratowers/vet-bench#quickstart"
