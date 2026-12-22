@@ -42,10 +42,7 @@ const words = withLinks.replace(FIG, '');
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const env = pages.vet_bench.env;
 const envLine = `<p class="envline">${esc(env.before)}<a href="${esc(env.hub.href)}">${esc(env.hub.label)}</a>${esc(env.middle)}<a href="${esc(env.repo.href)}">${esc(env.repo.label)}</a>${esc(env.after)}</p>`;
-// Reading time, as on Story: every word the article prints, at 230 words a minute, counted here so it has one home.
-const count = `${words} ${envLine} ${cap}`.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length;
-const minutes = Math.max(1, Math.round(count / 230));
-const linked = words.replace(/<\/h1>/, `</h1><p class="readtime">${minutes} min read</p>${envLine}`);
+const linked = words.replace(/<\/h1>/, `</h1>${envLine}`);
 if (!linked.includes('class="envline"')) throw new Error('vet-bench: the environment line was not placed');
 // Under the summary (the post's first quote block): the list of the post's sections, so a reader can jump to one, then the
 // chart, so the result is seen near the words that state it.
@@ -59,14 +56,13 @@ const description = 'A pre-registered pilot benchmark: can an AI agent turn down
 ---
 <Base title={`${plain} | moratowers`} ogTitle={plain} description={description} path="/vet-bench/" jsonld={postLd('vet-bench', plain, description)}
   card={{ src: '/og-vet-bench-v1.png', alt: CARD_ALT }} fonts={['geist-serif-400', 'geist-mono-400']}
-  styles={['site', 'motion', 'nav', 'brand', 'brand-post', 'charts', 'read']} rain footer>
+  styles={['site', 'motion', 'nav', 'brand', 'brand-post', 'charts']} rain footer read>
 <a class="skip" href="#main">skip to the text</a>
-<div class="readbar" aria-hidden="true"></div>
 <TopNav here="post" />
 <main id="main" class="postpage">
 <p class="ln">&gt; cat vet-bench.md</p>
 <article class="prose">
-<Fragment set:html={linked.slice(0, cut)} />
+<Fragment set:html={linked.slice(0, cut).replace('<blockquote>', '<blockquote class="summary">')} />
 <nav class="toc" aria-labelledby="toc-h">
 <p class="lbl" id="toc-h">On this page</p>
 <ul>{sections.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
@@ -75,5 +71,4 @@ const description = 'A pre-registered pilot benchmark: can an AI agent turn down
 <Fragment set:html={linked.slice(cut)} />
 </article>
 </main>
-<script is:inline type="module" src="/js/read-progress.js"></script>
 </Base>

@@ -22,7 +22,7 @@
   font: 400 16px / 24px var(--sans);
   color: var(--chrome);
 }
-.rulelist .title h1 + .intro {
+.rulelist .title .readtime + .intro {
   margin-top: 24px;
 }
 .rulelist .intro a {

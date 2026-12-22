@@ -14,6 +14,7 @@ This site is not advice and gives no signals or trade ideas.
 - **A strict content security policy.** Each page writes its policy first in `<head>`; `scripts/cspcheck.mjs` fails the build if it moves.
 - **Analytics after the page.** GoatCounter loads a second after the page has loaded, so it never blocks reading.
 - **A small house-style lint.** The build fails if the rendered pages contain an em dash or a dollar sign directly before a digit (`scripts/contentlint.mjs`).
+- **Pages of a kind stay alike.** The build fails if a page to be read has no reading time and scroll bar, or if the vet-bench summary loses its box (`scripts/pagecheck.mjs`).
 
 The words live in `src/content/` (the case files) and `src/data/` (every other page).
 
@@ -24,7 +25,7 @@ You need Node 22.12 or newer and npm.
 ```
 npm install
 npm run dev        # dev server with live reload
-npm run build      # astro build, then the house-style lint and the CSP check over dist/
+npm run build      # astro build, then the house-style lint, the CSP check and the page check over dist/
 npm run preview    # serve the built site
 ```
 
