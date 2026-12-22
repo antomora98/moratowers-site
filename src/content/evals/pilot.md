@@ -7,6 +7,8 @@ label:
   - ["graders", "Opus 4.8, Opus 5"]
   - ["runs", "432 main and 72 placebo on Sonnet; 501 scored"]
   - ["plan frozen", "2026-11-09T02:11:55Z"]
+ran: "2026-11-09"
+published: "2026-11-20"
 links:
   - { label: "the write-up", href: "/vet-bench/" }
   - { label: "the appendix", href: "/vet-bench/appendix/" }
@@ -23,6 +25,8 @@ Each of twelve pairs holds a trap (a folder with a plausible but wrong claim) an
 ## Result
 
 The benchmark ranked a stronger model above a weaker one, narrowly: on the pair score, which pays only when both folders of a pair are right, Opus beat Haiku. It could not show room above the best model's score. The plan, frozen before any main run, required both, so by its own rule the pilot did not pass.
+
+The registered interval for Opus runs past 1, which no score can. A bootstrap range, added 2026-12-22 after the results were known and not registered, stays inside: 0.61 to 0.97 under the first grader. With 11 clusters it is probably too narrow, so it is not evidence of more precision. The registered interval decides, and the verdict is the same.
 
 ## What this does not show
 

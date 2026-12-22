@@ -6,6 +6,7 @@ list_meta: "blocked. 3.66 points over breakeven where it could be scored; 44.6% 
 n: 3
 of: 5
 reviewed: "2026-09-29"
+published: "2026-11-05"
 audit: "NOT ESTABLISHED"
 evidence: "result table with interval"
 lesson: "Lesson"

@@ -6,6 +6,7 @@ list_meta: "blocked. 50.7% of windows reversed, against a coin flip at 50%."
 n: 2
 of: 5
 reviewed: "2026-09-29"
+published: "2026-11-05"
 audit: "NOT ESTABLISHED"
 evidence: "result table with interval"
 lesson: "Lesson"

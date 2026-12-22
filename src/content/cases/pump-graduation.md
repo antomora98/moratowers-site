@@ -6,6 +6,7 @@ list_meta: "priced right. Mean net return −53.5% per trade."
 n: 5
 of: 5
 reviewed: "2026-09-30"
+published: "2026-11-05"
 audit: "NO EDGE"
 evidence: "result table with interval"
 lesson: "Lesson"

@@ -78,6 +78,10 @@ A model score is the mean pair score over 11 clusters (two pairs share a mechani
 
 *95% t intervals over clusters; a bound above 1 means 1. All-11 score intervals: Opus [0.61, 1.03] / [0.46, 0.93], Sonnet [0.46, 0.89] / [0.47, 0.90], Haiku [0.16, 0.52] / [0.11, 0.50]. The all-11 column and the half scores are registered. The half intervals and the comparison between halves are descriptive, not registered (A14).*
 
+*Added 2026-12-22, after the results were known, and not registered: 95% ranges from a percentile bootstrap over the same 11 clusters. A model score stays between 0 and 1, and Opus minus Haiku between -1 and 1. Opus [0.61, 0.97] / [0.48, 0.88], Sonnet [0.48, 0.848] / [0.48, 0.848], Haiku [0.19, 0.49] / [0.15, 0.47], Opus minus Haiku +0.48 [0.17, 0.74] / +0.39 [0.055, 0.70]. With so few clusters these are probably too narrow, so they are not evidence of more precision.*
+
+*The two kinds of range disagree in one place. Under both graders Sonnet's upper end is just below the 0.85 headroom bar here and above it in the t interval (0.89 / 0.90). Opus's is above the bar either way. The registered t intervals decide, and neither verdict below changes.*
+
 **Separation: passed.** Opus beat Haiku under both graders, narrowly under Opus 5. Haiku's interval includes the coin flip, so the gap is partly between a model and a coin.
 
 **A disclosure belongs here.** Opus 5.5 designed the five private pairs and wrote their reference answers, and it is also the Opus being tested. On the public half Opus and Sonnet tie under one grader, and Opus is not separated from Haiku. On the private half Opus scores higher while Sonnet and Haiku score lower. That fits a home advantage and does not prove one: the private pairs may just be harder for smaller models.

@@ -7,7 +7,8 @@ label:
   - ["grader", "Opus 4.8; an outside judge re-graded later"]
   - ["runs", "168"]
   - ["plan frozen", "before any paid call"]
-  - ["date", "2026-11-11"]
+ran: "2026-11-11"
+published: "2026-11-20"
 links:
   - { label: "the write-up", href: "/vet-bench/#two-open-models-after-the-pilot" }
   - { label: "the results", href: "https://github.com/moratowers/vet-bench#results" }

@@ -272,6 +272,8 @@
       "label": "Antonio Mora",
       "href": "/about/"
     },
+    "ran": "pilot ran ",
+    "published": { "label": "published ", "date": "2026-11-20" },
     "env": {
       "before": "The seven public pairs run as an open environment in Verifiers, Prime Intellect's framework for evals and RL. It is on ",
       "hub": { "label": "their Environments Hub", "href": "https://app.primeintellect.ai/dashboard/environments/moratowers/vet-bench" },

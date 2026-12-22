@@ -60,7 +60,7 @@ export const pagesSchema = z.object({
     end: z.object({ label: text, href: z.string().startsWith('/') }),
   }),
   // The vet-bench post's line under its title: where the open environment is published (vet-bench.astro).
-  vet_bench: z.object({ by: z.object({ before: text, label: text, href: text }), env: z.object({ before: text, hub: link, middle: text, repo: link, after: text }) }),
+  vet_bench: z.object({ by: z.object({ before: text, label: text, href: text }), ran: text, published: z.object({ label: text, date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }), env: z.object({ before: text, hub: link, middle: text, repo: link, after: text }) }),
   notfound: z.object({ h1: text, back: text }),
   case: z.object({ audit: z.array(text), audit_label: text }),
 });

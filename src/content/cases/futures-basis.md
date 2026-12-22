@@ -6,6 +6,7 @@ list_meta: "blocked. The basis came from trade prints, not a book you could trad
 n: 4
 of: 5
 reviewed: "2026-09-29"
+published: "2026-11-05"
 audit: "NOT ESTABLISHED"
 evidence: "result table, no interval"
 lesson: "Lesson"
