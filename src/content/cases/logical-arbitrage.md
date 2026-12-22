@@ -6,6 +6,7 @@ list_meta: "capacity. Five real gaps in 860 events; none could fill a 500-dollar
 n: 1
 of: 5
 reviewed: "2026-09-29"
+published: "2026-11-05"
 audit: "NO EDGE"
 evidence: "result table, no interval"
 lesson: "Lesson"

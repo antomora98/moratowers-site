@@ -9,7 +9,8 @@ label:
   - ["bar", "85% raw agreement on each kind of mark, set in advance"]
   - ["plan frozen", "before any outside mark existed"]
   - ["made by", "AI agents chose the judge, wrote the plan and the code, ran it and checked it; I approved the run"]
-  - ["date", "2026-11-22"]
+ran: "2026-11-22"
+published: "2026-11-28"
 links:
   - { label: "the results", href: "https://github.com/moratowers/vet-bench/tree/main/results/2026-11-22-outside-judge" }
   - { label: "the README", href: "https://github.com/moratowers/vet-bench#outside-judge-2026-11-22" }

@@ -4,9 +4,11 @@ import TopNav from '../components/TopNav.astro';
 import * as post from '../posts/vet-bench.md';
 import { chart } from '../lib/charts';
 import { pages } from '../lib/pages';
+import { getEvals, nwDates } from '../lib/site';
 import { postLd } from '../lib/jsonld';
 // The vet-bench post: src/posts/vet-bench.md is the write-up copied from its source (one spend sentence left out, as
-// the site carries no money, the figure's caption shortened for the site's chart, and the figure's image line left out),
+// the site carries no money, the figure's caption shortened for the site's chart, the figure's image line left out, and the bootstrap intervals
+// added on 2026-12-22, marked so),
 // rendered by Astro's Markdown. Three things are changed in the HTML, never in the words: the site's own chart of the
 // benchmark scores (src/lib/charts.ts, drawn at two widths, with its screen-reader table) goes in under the
 // summary with the post's caption as its own; each table sits in a box that scrolls on its own (and takes the keyboard's focus, so it can be scrolled without a mouse); and a list
@@ -41,8 +43,11 @@ const words = withLinks.replace(FIG, '');
 // Two lines of the site's own under the title: who wrote this, for a reader who lands here first, and where the open
 // environment is published (pages.json vet_bench).
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const { by, env } = pages.vet_bench;
-const byLine = `<p class="envline">${esc(by.before)}<a href="${esc(by.href)}">${esc(by.label)}</a></p>`;
+const { by, ran, published, env } = pages.vet_bench;
+// The day the pilot ran is kept once, in its card's file.
+const pilot = (await getEvals()).find((e) => e.entry.id === 'pilot');
+if (!pilot) throw new Error('vet-bench: no pilot card to take the run date from');
+const byLine = `<p class="envline">${esc(by.before)}<a href="${esc(by.href)}">${esc(by.label)}</a> · ${esc(ran)}${nwDates(pilot.entry.data.ran)} · ${esc(published.label)}${nwDates(published.date)}</p>`;
 const envLine = `<p class="envline">${esc(env.before)}<a href="${esc(env.hub.href)}">${esc(env.hub.label)}</a>${esc(env.middle)}<a href="${esc(env.repo.href)}">${esc(env.repo.label)}</a>${esc(env.after)}</p>`;
 const linked = words.replace(/<\/h1>/, `</h1>${byLine}${envLine}`);
 if (!linked.includes('class="envline"')) throw new Error('vet-bench: the environment line was not placed');
@@ -56,7 +61,7 @@ const plain = title.replace(/<[^>]+>/g, '');
 const CARD_ALT = 'Can an AI agent turn down a wrong claim and still accept a true one? Did not pass (1 of 2 tests). A chart of three pair scores under the Opus 4.8 grader against a coin flip at 0.25: Opus 0.82, Sonnet 0.68, Haiku 0.34.';
 const description = 'A pre-registered pilot benchmark: can an AI agent turn down a wrong claim and still accept a true one? It passed one of its two registered tests.';
 ---
-<Base title={`${plain} | moratowers`} ogTitle={plain} description={description} path="/vet-bench/" jsonld={postLd('vet-bench', plain, description)}
+<Base title={`${plain} | moratowers`} ogTitle={plain} description={description} path="/vet-bench/" jsonld={postLd('vet-bench', plain, description, published.date)}
   card={{ src: '/og-vet-bench-v1.png', alt: CARD_ALT }} fonts={['geist-serif-400', 'geist-mono-400']}
   styles={['site', 'motion', 'nav', 'brand', 'brand-post', 'charts']} rain footer read>
 <a class="skip" href="#main">skip to the text</a>

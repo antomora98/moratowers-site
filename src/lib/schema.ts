@@ -36,6 +36,8 @@ export const caseSchema = z.object({
   n: z.number().int().positive(),
   of: z.number().int().positive(),
   reviewed: isoDate,
+  // The day the page went public: shown in the record, in the feed and in the structured data.
+  published: isoDate,
   // The audit's label beside the recorded verdict, in stamp words (the status bar shows it).
   audit: z.enum(['NO EDGE', 'NOT ESTABLISHED', 'UNDECIDABLE']),
   evidence: z.enum(['result table with interval', 'result table, no interval', 'memo']),
@@ -53,6 +55,9 @@ export const evalSchema = z.object({
   // The page's description for search results and link previews. Without one, the page's question is used.
   description: text.optional(),
   label: z.array(z.tuple([text, text])).min(1),
+  // The UTC day or days the eval ran, and the day the page went public. Both are shown in the record.
+  ran: z.string().regex(/^\d{4}-\d{2}-\d{2}( to \d{4}-\d{2}-\d{2})?$/),
+  published: isoDate,
   links: z.array(z.object({ label: text, href: z.string().refine((s) => s.startsWith('/') || s.startsWith('https://'), 'a path or an https URL') })).min(1),
   // What is planned next for this eval, under the lesson, as the cases page lists its own: a date line and the items.
   next: z.object({ date: text, items: z.array(text).min(1) }).optional(),

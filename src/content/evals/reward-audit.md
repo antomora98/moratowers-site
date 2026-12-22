@@ -7,6 +7,8 @@ label:
   - ["graders", "Opus 4.8, Opus 5"]
   - ["registered", "before any run; predictions for two answers revised later"]
   - ["kind", "a description, not a test"]
+ran: "2026-11-08 to 2026-11-09"
+published: "2026-11-20"
 links:
   - { label: "the write-up", href: "/vet-bench/#a-score-that-shows-both-folders-can-be-gamed" }
   - { label: "the appendix", href: "/vet-bench/appendix/#a17" }
