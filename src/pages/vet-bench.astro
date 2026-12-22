@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import TopNav from '../components/TopNav.astro';
 import * as post from '../posts/vet-bench.md';
 import { chart } from '../lib/charts';
+import { pages } from '../lib/pages';
 // The vet-bench post: src/posts/vet-bench.md is the write-up copied from its source (one spend sentence left out, as
 // the site carries no money, the figure's caption shortened for the site's chart, and the figure's image line left out),
 // rendered by Astro's Markdown. Two things are changed in the HTML, never in the words: the site's own chart of the
@@ -33,6 +34,12 @@ const withLinks = html.split(/(<[^>]+>)/).map((part) => {
 // The chart goes in last, so the two steps above do not touch its table or its text.
 const linked = withLinks.replace(FIG, (_, cap) => `<figure class="chart scores">${fig.wide}${fig.narrow}<figcaption class="chart-cap"><span class="f">fig. 1</span> ${figCap(cap)}</figcaption>${fig.table}</figure>`);
 if (!linked.includes('<figure class="chart scores">')) throw new Error('vet-bench: the chart was not placed');
+// One line of the site's own under the title: where the open environment is published (pages.json vet_bench.env).
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const env = pages.vet_bench.env;
+const envLine = `<p class="envline">${esc(env.before)}<a href="${esc(env.hub.href)}">${esc(env.hub.label)}</a>${esc(env.middle)}<a href="${esc(env.repo.href)}">${esc(env.repo.label)}</a>${esc(env.after)}</p>`;
+const withEnv = linked.replace(/<\/h1>/, `</h1>${envLine}`);
+if (!withEnv.includes('class="envline"')) throw new Error('vet-bench: the environment line was not placed');
 const plain = title.replace(/<[^>]+>/g, '');
 ---
 <Base title={`${plain} | moratowers`} ogTitle={plain} description="A pre-registered pilot benchmark: can an AI agent turn down a wrong claim and still accept a true one? It passed one of its two registered tests." path="/vet-bench/" fonts={['geist-serif-400', 'geist-mono-400']}
@@ -41,6 +48,6 @@ const plain = title.replace(/<[^>]+>/g, '');
 <TopNav here="post" />
 <main id="main" class="postpage">
 <p class="ln">&gt; cat vet-bench.md</p>
-<article class="prose" set:html={linked}></article>
+<article class="prose" set:html={withEnv}></article>
 </main>
 </Base>
