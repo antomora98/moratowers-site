@@ -13,7 +13,11 @@ const lead = E.items.filter((it) => it.href === '/vet-bench/');
 const also = E.items.filter((it) => it.href !== '/vet-bench/');
 if (lead.length !== 1) throw new Error('evals: expected one /vet-bench/ item in pages.json');
 const all = await getEvals();
-for (const { entry } of all) if (!evalExtras[entry.id]) throw new Error(`${entry.id}: no entry in evals.json`);
+for (const { entry } of all) {
+  const x = evalExtras[entry.id];
+  if (!x) throw new Error(`${entry.id}: no entry in evals.json`);
+  if (x.word.toLowerCase().includes(entry.data.verdict.toLowerCase())) throw new Error(`${entry.id}: the card's word repeats its verdict; say something the verdict does not`);
+}
 ---
 <Base title={m.title} description={m.description} path="/evals/" fonts={['geist-serif-400', 'geist-mono-400']}
   styles={['site', 'motion', 'nav', 'brand', 'brand-errors', 'brand-list']} rain footer>

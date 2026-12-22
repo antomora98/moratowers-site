@@ -2,19 +2,20 @@
 
 Source for [moratowers.dev](https://moratowers.dev): research and writing by Antonio Mora (@moratowers).
 
-The first project asks whether AI agents can find a trading edge. The site opens on the name, drawn in glass. About says who I am. Cases gives the result of an audit of 53 trading ideas, with a figure of how each one ended. Story tells how the work went, month by month. Five case files are public: logical arbitrage on Polymarket, a fifteen-minute reversal, Novig favorites, the CME bitcoin futures basis, and pump.fun graduations. Rules lists the rules the work taught, most with the failure behind it. The audit's plan was frozen before its two programs were written; separately briefed AI agents wrote one to compute it and one to check every number in its table.
+The first project asks whether AI agents can find a trading edge. The site opens on its mark, a chrome letter m built of three towers. About says who I am. Cases gives the result of an audit of 53 trading ideas, with a figure of how each one ended. Story tells how the work went, month by month. Five case files are public: logical arbitrage on Polymarket, a fifteen-minute reversal, Novig favorites, the CME bitcoin futures basis, and pump.fun graduations. Rules lists the rules the work taught, most with the failure behind it. The audit's plan was frozen before its two programs were written; separately briefed AI agents wrote one to compute it and one to check every number in its table.
 
 This site is not advice and gives no signals or trade ideas.
 
 ## How it's built
 
 - **Astro, static.** Every page is plain HTML rendered at build time. Turn JavaScript off and you can still read every page.
-- **Motion is an extra, not a requirement.** The glass word, the rain and the page transitions switch on after the page has loaded, and stay off if your system asks for reduced motion (`prefers-reduced-motion`).
-- **Nothing from a CDN.** The fonts (Geist Mono, Geist Serif and IBM Plex Mono, all under the SIL Open Font License) are self-hosted in `public/fonts/`. The three.js 0.170.0 source is a copy in `src/vendor/` (the build bundles only the parts the site uses) and the glass model a copy in `public/models/`, both checked by sha256 in the firewall below.
+- **Motion is an extra, not a requirement.** The chrome mark, the rain and the page transitions switch on after the page has loaded, and stay off if your system asks for reduced motion (`prefers-reduced-motion`).
+- **Nothing from a CDN.** The fonts (Geist Mono, Geist Serif and IBM Plex Mono, all under the SIL Open Font License) are self-hosted in `public/fonts/`. The three.js 0.170.0 source is a copy in `src/vendor/` (the build bundles only the parts the site uses), checked by sha256 in the firewall below.
 - **A strict content security policy.** Each page writes its policy first in `<head>`; `scripts/cspcheck.mjs` fails the build if it moves.
 - **Analytics after the page.** GoatCounter loads a second after the page has loaded, so it never blocks reading.
-- **A small house-style lint.** The build fails if the rendered pages contain an em dash or a dollar sign directly before a digit (`scripts/contentlint.mjs`).
+- **A small house-style lint.** The build fails if the rendered pages contain an em or en dash, a dollar sign directly before a digit, or a stock phrase (`scripts/contentlint.mjs`).
 - **Pages of a kind stay alike.** The build fails if a page to be read has no reading time and scroll bar, or if the vet-bench summary loses its box (`scripts/pagecheck.mjs`).
+- **Design rules are checks.** The build fails on a style rule that matches nothing, a new colour, type size or weight, an underlined link, anything that would move in on scroll, or a dead link (`scripts/sitelint.mjs`; `npm test` breaks each rule on purpose).
 
 The words live in `src/content/` (the case files) and `src/data/` (every other page).
 
@@ -25,7 +26,8 @@ You need Node 22.12 or newer and npm.
 ```
 npm install
 npm run dev        # dev server with live reload
-npm run build      # astro build, then the house-style lint, the CSP check and the page check over dist/
+npm run build      # astro build, then the house-style lint, the CSP check, the page check and the design check over dist/
+npm test           # shows that each design check fires
 npm run preview    # serve the built site
 ```
 
@@ -37,7 +39,7 @@ git config core.hooksPath ""
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds the site on every push to `main` (and on demand) with `npm ci` and `npm run build`, so the house-style lint runs in CI, and publishes `dist/` to GitHub Pages with the official Pages actions, each pinned to a full commit SHA. It uses no secrets. `public/CNAME` names the domain.
+`.github/workflows/check.yml` builds the site and runs the checks on every pull request. `.github/workflows/deploy.yml` builds the site on every push to `main` (and on demand) with `npm ci` and `npm run build`, so the house-style lint runs in CI, and publishes `dist/` to GitHub Pages with the official Pages actions, each pinned to a full commit SHA. It uses no secrets. `public/CNAME` names the domain.
 
 The content firewall does not run in CI, because its pattern list never leaves my machine. It runs locally: in the git hooks on every commit, and as a full history scan before each push.
 
