@@ -47,7 +47,7 @@ const row = landing.ledger.find((r) => r.slug === entry.id);
 if (!row) throw new Error(`${entry.id}: not in the ledger`);
 ---
 <Base title={`${d.title} | moratowers`} description={x.description} path={`/case/${entry.id}/`} bodyClass="flow-case" jsonld={caseLd(entry.id, d.title, x.description)}
-  fonts={['geist-serif-400', 'geist-mono-400']} styles={['site', 'motion', 'nav', 'case', 'brand', 'charts']} rain footer>
+  fonts={['geist-serif-400', 'geist-mono-400']} styles={['site', 'motion', 'nav', 'case', 'brand', 'charts']} rain footer read>
 <a class="skip" href="#case">skip to the case</a>
 <TopNav here="cases" />
 <svg class="sprite" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" set:html={sprite}></svg>

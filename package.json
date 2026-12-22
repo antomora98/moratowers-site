@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/contentlint.mjs && node scripts/cspcheck.mjs",
+    "build": "astro build && node scripts/contentlint.mjs && node scripts/cspcheck.mjs && node scripts/pagecheck.mjs",
     "preview": "astro preview",
     "firewall": "node scripts/firewall.mjs",
     "prepare": "git config core.hooksPath .githooks || true"

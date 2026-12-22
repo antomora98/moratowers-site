@@ -32,8 +32,10 @@ interface Props {
   card?: { src: string; alt: string };
   // The footer (WordFooter.astro): on every page but the landing and the 404.
   footer?: boolean;
+  // A page to be read from top to bottom: its reading time under the title, and the bar that fills as the reader scrolls.
+  read?: boolean;
 }
-const { title, ogTitle, description, path, canonical = true, htmlAttrs = {}, bodyClass, motion = 'plain', fonts = [], styles, rain = false, preloads = [], jsonld, fontFaces = true, footer = false, card: ownCard } = Astro.props;
+const { title, ogTitle, description, path, canonical = true, htmlAttrs = {}, bodyClass, motion = 'plain', fonts = [], styles, rain = false, preloads = [], jsonld, fontFaces = true, footer = false, read = false, card: ownCard } = Astro.props;
 const shareTitle = ogTitle ?? title;
 const url = new URL(path, Astro.site).href;
 const MOTION = { plain: MOTION_PLAIN, landing: MOTION_LANDING, rules: MOTION_RULES };
@@ -46,6 +48,15 @@ const siteCard = {
 };
 const card = ownCard ?? siteCard;
 const cardUrl = new URL(card.src, Astro.site).href;
+// The reading time is counted here, from the words the page prints in <main>, at 230 words a minute, so every page counts
+// the same way. Left out: drawings, the lists of links to other parts or pages, and the tables only a screen reader meets.
+let body = read ? await Astro.slots.render('default') : '';
+if (read) {
+  const main = body.match(/<main[\s\S]*<\/main>/)?.[0] ?? '';
+  if (!main.includes('</h1>')) throw new Error(`${path}: no title in <main> to put the reading time under`);
+  const words = main.replace(/<svg[\s\S]*?<\/svg>|<nav[\s\S]*?<\/nav>|<div class="sr-only">[\s\S]*?<\/div>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+  body = body.replace('</h1>', `</h1><p class="readtime">${Math.max(1, Math.round(words / 230))} min read</p>`);
+}
 ---
 <!doctype html>
 <html lang="en" {...htmlAttrs}>
@@ -66,6 +77,7 @@ const cardUrl = new URL(card.src, Astro.site).href;
     {fontFaces && <link rel="stylesheet" href="/css/fonts.css" />}
     {styles.map((s) => <link rel="stylesheet" href={`/css/${s}.css`} />)}
     {footer && <link rel="stylesheet" href="/css/wordfoot.css" />}
+    {read && <link rel="stylesheet" href="/css/read.css" />}
     {preloads.map((p) => p.as === 'image' ? <link rel="preload" href={p.href} as="image" imagesrcset={p.srcset} imagesizes={p.sizes} media={p.media} fetchpriority="high" /> : <link rel="preload" href={p.href} as="fetch" crossorigin />)}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={landing.name} />
@@ -86,7 +98,9 @@ const cardUrl = new URL(card.src, Astro.site).href;
     {rain && <script is:inline type="module" src="/js/rain.js" blocking="render" />}
   </head>
   <body class={bodyClass}>
-    <slot />
+    {read ? <Fragment set:html={body} /> : <slot />}
+    {read && <div class="readbar" aria-hidden="true"></div>}
+    {read && <script is:inline type="module" src="/js/read-progress.js"></script>}
     {footer && <WordFooter />}
     {GOATCOUNTER_CODE && (
       <script is:inline define:vars={{ endpoint: `https://${GOATCOUNTER_CODE}.goatcounter.com/count` }}>

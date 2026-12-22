@@ -1,5 +1,5 @@
-// Story and the vet-bench post: a thin bar at the top of the window that fills as the reader moves
-// down the page. The reading time under the title is counted when the site is built (story.astro, vet-bench.astro).
+// Every page to be read from top to bottom: a thin bar at the top of the window that fills as the reader moves down
+// the page. The reading time under the title is counted when the site is built (Base.astro).
 const bar = document.querySelector(".readbar");
 if (bar) {
   let queued = false;

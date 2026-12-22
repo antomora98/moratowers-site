@@ -51,7 +51,6 @@
 .postpage .prose p {
   margin: 16px 0 0;
 }
-.postpage .prose h1 + p,
 .postpage .prose h1 + .readtime,
 .postpage .prose .readtime + .envline,
 .postpage .prose .envline + p {
@@ -60,7 +59,7 @@
   color: var(--dim);
 }
 /* A post whose first paragraph is its opening sentence, not a status line: body type, as on Story. */
-.postpage.lead .prose h1 + p {
+.postpage.lead .prose .readtime + p {
   margin-top: 16px;
   font: 400 16px / 24px var(--sans);
   color: var(--ink);
@@ -90,7 +89,8 @@
   color: var(--chrome);
   overflow-wrap: anywhere;
 }
-/* The summary: the post's first quote block, set off as a card (the site's card fill and edge, no accent bar). */
+/* The summary: the post's first quote block, set off as a card (the site's card fill and edge, no accent bar). The page
+   gives it its class, so a line added above it can't unstyle it; scripts/pagecheck.mjs checks both. */
 .postpage .prose blockquote {
   margin: 16px 0 0 2ch;
   max-width: 62ch;
@@ -101,19 +101,19 @@
 .postpage .prose blockquote > :first-child {
   margin-top: 0;
 }
-.postpage .prose > blockquote:first-of-type {
+.postpage .prose > .summary {
   margin: 24px 0 0;
   padding: 16px;
   background: var(--card);
   border: 1px solid var(--edge);
 }
-.postpage .prose > blockquote:first-of-type > p:first-child {
+.postpage .prose > .summary > p:first-child {
   font: 400 12px / 16px var(--mono);
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--label);
 }
-.postpage .prose > blockquote:first-of-type li {
+.postpage .prose > .summary li {
   color: var(--ink);
 }
 /* Tables scroll inside their own box, never the page. */
@@ -156,7 +156,7 @@
   color: var(--chrome);
 }
 /* The summary's run-in labels, each on its own line, in mono like the site's other labels; ink, since one of them states the result. */
-.postpage .prose > blockquote:first-of-type li > strong:first-child {
+.postpage .prose > .summary li > strong:first-child {
   display: block;
   font: 400 13px / 24px var(--mono);
   color: var(--ink);
