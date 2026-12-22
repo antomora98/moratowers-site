@@ -179,6 +179,15 @@
   font-size: 12px;
   color: var(--dim);
 }
+/* Each number is a link to its row: 24 px tall, so a thumb can hit it. */
+.errpage .kinds .ids a,
+.errpage .kinds .r a {
+  display: inline-block;
+  padding: 4px 6px 4px 0;
+}
+.errpage .kinds .r a {
+  margin-top: -4px;
+}
 .errpage .kinds td.r {
   white-space: nowrap;
 }

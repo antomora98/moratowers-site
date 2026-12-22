@@ -38,11 +38,13 @@ const cap = (withLinks.match(/<p><em>(Figure\.[\s\S]*?)<\/em><\/p>/) ?? [])[1];
 if (!cap) throw new Error('vet-bench: the figure caption was lost');
 const figure = `<figure class="chart scores">${fig.wide}${fig.narrow}<figcaption class="chart-cap"><span class="f">fig. 1</span> ${figCap(cap)}</figcaption>${fig.table}</figure>`;
 const words = withLinks.replace(FIG, '');
-// One line of the site's own under the title: where the open environment is published (pages.json vet_bench.env).
+// Two lines of the site's own under the title: who wrote this, for a reader who lands here first, and where the open
+// environment is published (pages.json vet_bench).
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const env = pages.vet_bench.env;
+const { by, env } = pages.vet_bench;
+const byLine = `<p class="envline">${esc(by.before)}<a href="${esc(by.href)}">${esc(by.label)}</a></p>`;
 const envLine = `<p class="envline">${esc(env.before)}<a href="${esc(env.hub.href)}">${esc(env.hub.label)}</a>${esc(env.middle)}<a href="${esc(env.repo.href)}">${esc(env.repo.label)}</a>${esc(env.after)}</p>`;
-const linked = words.replace(/<\/h1>/, `</h1>${envLine}`);
+const linked = words.replace(/<\/h1>/, `</h1>${byLine}${envLine}`);
 if (!linked.includes('class="envline"')) throw new Error('vet-bench: the environment line was not placed');
 // Under the summary (the post's first quote block): the list of the post's sections, so a reader can jump to one, then the
 // chart, so the result is seen near the words that state it.

@@ -390,6 +390,14 @@ html[data-splash] .hero .lede .lq {
   font: 400 16px / 24px var(--serif);
   color: var(--chrome);
 }
+.latest .to {
+  margin-top: 8px;
+}
+.latest .to a {
+  display: inline-block;
+  padding: 4px 0;
+  color: var(--chrome);
+}
 .latest ul {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;

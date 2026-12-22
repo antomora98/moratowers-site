@@ -38,7 +38,7 @@
         "label": "> ls evals",
         "href": "/evals/",
         "text": "Can AI agents catch a false claim without rejecting a true one?",
-        "how": "Each trap has a twin that looks almost the same and is true, and an agent scores only by rejecting the trap and accepting the twin."
+        "how": "My benchmark, vet-bench, pairs each false claim with a true one that looks almost the same. The pilot passed one of its two registered tests."
       },
       {
         "label": "> cat errors",
@@ -267,6 +267,11 @@
     }
   },
   "vet_bench": {
+    "by": {
+      "before": "By ",
+      "label": "Antonio Mora",
+      "href": "/about/"
+    },
     "env": {
       "before": "The seven public pairs run as an open environment in Verifiers, Prime Intellect's framework for evals and RL. It is on ",
       "hub": { "label": "their Environments Hub", "href": "https://app.primeintellect.ai/dashboard/environments/moratowers/vet-bench" },
@@ -286,6 +291,7 @@
       "href": "https://github.com/moratowers/vet-bench#quickstart"
     },
     "prompt": "> ls evals",
+    "parts": "Its parts, a minute or two each",
     "h1": "Evals",
     "intro": [
       "An eval that counts only the false claims an agent catches rewards an agent that says \"no\" more often.",

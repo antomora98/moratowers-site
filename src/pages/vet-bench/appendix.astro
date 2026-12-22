@@ -15,6 +15,11 @@ const html = md
   .replace(/<h2 id="[^"]*">A(\d+)\./g, (_, n) => `<h2 id="a${n}">A${n}.`)
   .replaceAll('<table>', '<div class="tw" tabindex="0" role="group" aria-label="table, scrolls sideways"><table>')
   .replaceAll('</table>', '</table></div>');
+// The list of sections goes in after the opening words, so a reader sent here for one table can jump to it. Each entry is
+// the section's own heading, without its closing bracket of detail.
+const toc = [...html.matchAll(/<h2 id="(a\d+)">([\s\S]*?)<\/h2>/g)].map(([, id, h]) => ({ id, text: h.replace(/<[^>]+>/g, '').replace(/ \([^()]*\)$/, '') }));
+if (toc.length !== heads.length) throw new Error('vet-bench appendix: the section list is not complete');
+const cut = html.indexOf('<h2');
 const plain = title.replace(/<[^>]+>/g, '');
 ---
 <Base title={`${plain} | moratowers`} ogTitle={plain} description="The registered tables behind the vet-bench pilot." path="/vet-bench/appendix/" fonts={['geist-serif-400', 'geist-mono-400']}
@@ -24,7 +29,14 @@ const plain = title.replace(/<[^>]+>/g, '');
 <main id="main" class="postpage lead">
 <p class="ln">&gt; cat vet-bench-appendix.md</p>
 <p class="ln">Model costs (one bullet of A8) are left off this page.</p>
-<article class="prose" set:html={html}></article>
+<article class="prose">
+<Fragment set:html={html.slice(0, cut)} />
+<nav class="toc" aria-labelledby="toc-h">
+<p class="lbl" id="toc-h">On this page</p>
+<ul>{toc.map((t) => <li><a href={`#${t.id}`} set:html={t.text}></a></li>)}</ul>
+</nav>
+<Fragment set:html={html.slice(cut)} />
+</article>
 <p class="ln endlinks"><a href="/vet-bench/">&gt; cat vet-bench.md</a></p>
 </main>
 </Base>

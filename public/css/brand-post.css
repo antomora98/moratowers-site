@@ -58,6 +58,11 @@
   font: 400 13px / 16px var(--mono);
   color: var(--dim);
 }
+/* These lines are already in mono, so their links are told apart by ink. */
+.postpage .prose .envline a,
+.postpage .prose .envline + p a {
+  color: var(--ink);
+}
 /* A post whose first paragraph is its opening sentence, not a status line: body type, as on Story. */
 .postpage.lead .prose .readtime + p {
   margin-top: 16px;
@@ -161,7 +166,7 @@
   font: 400 13px / 24px var(--mono);
   color: var(--ink);
 }
-/* The list of sections under the summary: two columns, one on a phone. */
+/* The list of sections, under the post's summary and the appendix's opening: two columns, one on a phone. */
 .postpage .toc {
   margin: 24px 0 0;
   max-width: 62ch;

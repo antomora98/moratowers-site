@@ -30,7 +30,8 @@ for (const { entry } of all) {
 <ul class="items more">
 {lead.map((it) => <li><a href={it.href}><span class="ln">&gt; {it.label}</span><span class="t">The full write-up</span><span class="q">{it.text}</span></a></li>)}
 </ul>
-<ol class="items">
+<h2 class="lbl parts" id="parts-h">{E.parts}</h2>
+<ol class="items" aria-labelledby="parts-h">
 {all.map(({ entry, question }) => <li><a href={`/evals/${entry.id}/`}><span class="ln">&gt; cat {entry.id}.md</span><span class="t" set:html={nwWords(entry.data.title)}></span><span class="q">{question}</span><span class="rec"><span class="gate">{entry.data.verdict}</span>{evalExtras[entry.id].word}</span></a></li>)}
 </ol>
 <section class="block" aria-labelledby="run-h">
