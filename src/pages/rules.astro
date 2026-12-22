@@ -30,7 +30,7 @@ const rules = landing.rules.map((rule, k) => {
 <p class="intro">{r.vet_before}<a href={r.vet_href}>{r.vet_word}</a>{r.vet_after}</p>
 </header>
 <ol class="rules">
-{rules.map((x) => <li><a class="no" href={x.href} aria-label={`rule ${x.n} in the ${x.skill} skill`}>{two(x.n)}</a><div class="rule"><h2 set:html={nwWords(x.rule)}></h2>{x.taught && <><p class="lbl">{r.learned}</p><p class="fail">{x.taught}</p></>}{x.own && <p class="cmd"><a href={x.href}>&gt; /{x.skill}</a></p>}</div></li>)}
+{rules.map((x) => <li><a class="no" href={x.href} aria-label={`rule ${two(x.n)} in the ${x.skill} skill`}>{two(x.n)}</a><div class="rule"><h2 set:html={nwWords(x.rule)}></h2>{x.taught && <><p class="lbl">{r.learned}</p><p class="fail">{x.taught}</p></>}{x.own && <p class="cmd"><a href={x.href}>&gt; /{x.skill}</a></p>}</div></li>)}
 </ol>
 <p class="ln endprompt"><a href="/story/">&gt; cat story.md</a></p>
 </div>

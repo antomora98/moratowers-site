@@ -52,7 +52,9 @@
   margin: 16px 0 0;
 }
 .postpage .prose h1 + p,
-.postpage .prose h1 + .envline + p {
+.postpage .prose h1 + .readtime,
+.postpage .prose .readtime + .envline,
+.postpage .prose .envline + p {
   margin-top: 8px;
   font: 400 13px / 16px var(--mono);
   color: var(--dim);

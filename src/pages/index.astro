@@ -33,7 +33,7 @@ const still = { srcset: '/img/tower-m-chrome-284.webp 284w, /img/tower-m-chrome-
 <div class="plain latest">
 <div class="who"><p class="nm">{l.who.name}</p><p class="pitch">{l.who.pitch}</p></div>
 <ul>
-{l.ways.map((w) => <li><a href={w.href} aria-label={`${w.label.replace(/^> /, '')}: ${w.text}`}><span class="ln">{w.label}</span><span class="q">{w.text}</span></a><p>{w.how}</p></li>)}
+{l.ways.map((w) => <li><a href={w.href}><span class="ln">{w.label}</span><span class="q">{w.text}</span></a><p>{w.how}</p></li>)}
 </ul>
 </div>
 </main>
