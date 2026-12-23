@@ -14,6 +14,7 @@ published: "2026-11-28"
 links:
   - { label: "the results", href: "https://github.com/moratowers/vet-bench/tree/main/results/2026-11-22-outside-judge" }
   - { label: "the README", href: "https://github.com/moratowers/vet-bench#outside-judge-2026-11-22" }
+  - { label: "the hand grading", href: "https://github.com/moratowers/vet-bench#human-grading-added-2026-12-23" }
   - { label: "the write-up", href: "/vet-bench/#two-open-models-after-the-pilot" }
 ---
 ## Question
@@ -30,7 +31,7 @@ The bar was not met. The two judges agreed on 89% of verdict marks, 83% of key-e
 
 ## What this does not show
 
-Which judge is right. No person has graded these answers; a human grading of a sample is planned and has not been run. Nor that one model family is stricter: the two setups also differed in output limit and in reasoning. With six clusters, every agreement interval crosses 85%. It says nothing about other judges or other tasks.
+Which judge is right. I graded 40 of these answers by hand (added 2026-12-23), and it does not settle it. On the 28 key-evidence marks where the judges split, I sided with Opus 4.8 on 17 and with the outside judge on 11: 61%, interval 42% to 76%. The registered reading is "not established". My grading was not blind, and I designed the benchmark. Nor does this show that one model family is stricter: the two setups also differed in output limit and in reasoning. With six clusters, every agreement interval crosses 85%. It says nothing about other judges or other tasks.
 
 ## Lesson
 
