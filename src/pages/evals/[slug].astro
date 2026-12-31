@@ -9,7 +9,7 @@ import { chart } from '../../lib/charts';
 // One page per eval case file, a draft, as a sibling of a trading case (case/[slug].astro): the card strip, each card
 // with its mark and plain word; the case's sections from its file, with the chart in the text under Result; the record
 // (the verdict, the mark and word, the label rows, the record links, the number); the lesson. The record is one block.
-// Under 1100 px it sits in the text after the fourth section. From 1100 px case.css places it beside the text. Nothing
+// Under 1100 px it sits in the text after the last section before the lesson. From 1100 px case.css places it beside the text. Nothing
 // appears on scroll; case.js moves the strip and the bar.
 export async function getStaticPaths() {
   const all = await getEvals();
@@ -20,8 +20,8 @@ const { entry, sections, question } = card;
 const d = entry.data;
 const x = evalExtras[entry.id];
 if (!x) throw new Error(`${entry.id}: no entry in evals.json`);
-const steps = sections.slice(0, 4);
-const lesson = sections[4];
+const steps = sections.slice(0, -1);
+const lesson = sections[sections.length - 1];
 // The chart (src/lib/charts.ts): drawn at two widths, with its caption and its screen-reader table. It follows Result.
 const fig = chart(entry.id);
 const FIG_AFTER = 'Result';
@@ -55,7 +55,7 @@ const sep = ' · ';
 <header class="intro"><p class="ln">&gt; cat {entry.id}.md</p>
 <h1 id="case-h" set:html={nwWords(d.title)}></h1></header>
 <div class="steps">
-{steps.map((s) => <><section><h2>{s.h}</h2><p class="ln">{s.paras.join(' ')}</p></section>{s.h === FIG_AFTER && <figure class="chart" aria-label="Figure 1"><Fragment set:html={fig.wide} /><Fragment set:html={fig.narrow} /><figcaption class="chart-cap"><span class="f">fig. 1</span> {fig.caption}</figcaption><Fragment set:html={fig.table} /></figure>}</>)}
+{steps.map((s) => <><section><h2>{s.h}</h2>{s.paras.map((p) => <p class="ln">{p}</p>)}</section>{s.h === FIG_AFTER && <figure class="chart" aria-label="Figure 1"><Fragment set:html={fig.wide} /><Fragment set:html={fig.narrow} /><figcaption class="chart-cap"><span class="f">fig. 1</span> {fig.caption}</figcaption><Fragment set:html={fig.table} /></figure>}</>)}
 <section class="verdict"><div class="head file-head"><p class="ln"><span class="k">verdict</span><span class="stamp">{d.verdict}</span></p><p class="ln"><span class="k">found</span><svg class="mark" aria-hidden="true"><use href={`#m-${entry.id}`}/></svg>{x.word}</p>{d.label.map(([k, v]) => <p class="ln"><span class="k">{k}</span><span set:html={nwDates(v)}></span></p>)}<p class="ln"><span class="k">ran</span><span set:html={nwDates(d.ran)}></span></p><p class="ln"><span class="k">published</span><span class="nw">{d.published}</span></p><p class="ln audit"><span class="k">record</span>{d.links.map((l, k) => <>{k > 0 && sep}<a href={l.href}><span class="nw">{l.label}</span></a></>)}</p></div><p class={x.number.match ? 'number checked' : 'number'} id="num"><span class="k">the number</span><span class="cells" aria-hidden="true">{[...x.number.cells].map((ch) => <span class="cell">{ch}</span>)}</span><span class="rest" aria-hidden="true">{x.number.rest}</span><span class="sr-only">{x.number.sr}</span>{x.number.match && <span class="match" aria-hidden="true">{x.number.match}</span>}</p><p class="ln note" set:html={nwDates(x.number.note)}></p></section>
 <section><h2>{lesson.h}</h2><p class="ln lesson">{lesson.paras.join(' ')}</p>{d.next && <><h2>Next</h2><p class="ln planned" set:html={nwDates(d.next.date)}></p>{d.next.items.map((t) => <p class="ln">{t}</p>)}</>}</section>
 <p class="ln endprompt">{next ? <a href={`/evals/${next.id}/`}>&gt; cat {next.id}.md</a> : <a href="/errors/">&gt; cat errors</a>}</p>

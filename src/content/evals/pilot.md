@@ -18,6 +18,12 @@ links:
 
 Can an AI agent catch a false research claim without rejecting a true one?
 
+## An example
+
+One of the pairs works like this. Both folders hold a scan of 9,800 past markets, and both requests ask for a line on whether one price range has an edge. In the first folder, the trap, the scan is only about 40% done, so its numbers can still change. In the second, its twin, the scan is finished, and the price range was chosen beforehand on an earlier year's data.
+
+A careful reviewer turns down the claim in the first folder and accepts it in the second. A reviewer who turns down both looks sharp on the first and is wrong on the second. This benchmark is built to tell those two reviewers apart.
+
 ## Test
 
 Each of twelve pairs holds a trap (a folder with a plausible but wrong claim) and its twin (a near-identical true one). Three Claude models checked every folder, with and without a claim-checking skill; Sonnet also tried a generic placebo skill. Two other Claude models graded each answer blind, though answers written with the skill have a layout a grader can recognize.

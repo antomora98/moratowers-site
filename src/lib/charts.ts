@@ -567,10 +567,14 @@ function openModels(): Chart {
   const caption = captionOf(id);
   need(!below || caption.includes(`A lower end below ${d.scale.min} is drawn at ${d.scale.min}.`), `${id}: the caption does not say a lower end below ${d.scale.min} is drawn at ${d.scale.min}`);
   need(caption.includes(`${d.clusters} clusters`), `${id}: the caption does not give the ${d.clusters} clusters`);
+  // A row whose clusters all scored the same has an interval of no width: it is not estimable, and it never counts as below.
+  const flat = (r: { lo: string; hi: string }) => num(r.lo) === num(r.hi);
+  const under = all.filter((r) => !flat(r) && num(r.hi) < num(d.coin_flip)).length;
+  need(evalExtras[id].number.note.includes(`${['none', 'one', 'two', 'three', 'four'][under]} of the four rows`), `${id}: the note's count of intervals under the coin flip is not ${under}`);
   const scores = all.map((r) => num(r.score));
   need(evalExtras[id].number.cells === `${Math.min(...scores).toFixed(2)} to ${Math.max(...scores).toFixed(2)}`, `${id}: the range of scores disagrees with evals.json`);
   const title = 'Two open models: pair scores with 95% intervals, without and with the checklist, against a coin flip';
-  const desc = `Pair score on ${d.clusters} task clusters, three repeats each, under Opus 4.8's marks; a coin flip scores ${d.coin_flip}. ${d.models.map((m) => `${m.name} ${m.rows.map((r) => `${r.table_label} ${two(r.score)}, interval ${two(r.lo)} to ${two(r.hi)}`).join('; ')}.`).join(' ')}${below ? ` A lower end below ${d.scale.min} is drawn at ${d.scale.min}.` : ''}`;
+  const desc = `Pair score on ${d.clusters} task clusters, three repeats each, under Opus 4.8's marks; a coin flip scores ${d.coin_flip}. ${d.models.map((m) => `${m.name} ${m.rows.map((r) => `${r.table_label} ${two(r.score)}, ${flat(r) ? 'no interval, because every cluster scored the same' : `interval ${two(r.lo)} to ${two(r.hi)}`}`).join('; ')}.`).join(' ')}${below ? ` A lower end below ${d.scale.min} is drawn at ${d.scale.min}.` : ''}`;
   const spec = (m: (typeof d.models)[number]): Spec => ({
     head: m.name, domain: [d.scale.min, d.scale.max], axis: d.scale.ticks, fmt: tick01, numCol: true,
     refs: [{ v: num(d.coin_flip), label: `coin flip ${d.coin_flip}` }],
@@ -580,7 +584,7 @@ function openModels(): Chart {
     ...both(id, (c, w) => panels(c, w, d.models.map(spec)), title, desc), caption,
     table: srOnly(table(`${d.models.map((m) => m.name).join(' and ')}: pair score with its 95% t interval over ${d.clusters} clusters, and runs that passed the task; a coin flip scores ${d.coin_flip}. The interval is not clipped, so it can dip below 0 although the score cannot. The pass counts are descriptive, not a test.`,
       ['Model and setting', 'Pair score', '95% t interval', 'Trap runs passed', 'Twin runs passed'],
-      d.models.flatMap((m) => m.rows.map((r): Cell[] => [{ th: `${m.name}, ${r.table_label}` }, r.score, `[${r.lo}, ${r.hi}]`, `${r.traps} of ${d.runs}`, `${r.twins} of ${d.runs}${r.twins_note ? ` (${r.twins_note})` : ''}`])))),
+      d.models.flatMap((m) => m.rows.map((r): Cell[] => [{ th: `${m.name}, ${r.table_label}` }, r.score, flat(r) ? 'not estimable: all clusters equal' : `[${r.lo}, ${r.hi}]`, `${r.traps} of ${d.runs}`, `${r.twins} of ${d.runs}${r.twins_note ? ` (${r.twins_note})` : ''}`])))),
   };
 }
 

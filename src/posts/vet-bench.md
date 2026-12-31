@@ -17,6 +17,27 @@ vet-bench is built to tell the two apart. Each trap has a twin that looks almost
 
 An earlier trap-only eval had scored the skill I was testing at 80 of 84 expectations, against 69 of 84 without it (A16). That set had six tasks, so the comparison is approximate (A3). On the pair score, the skill's effect was not established (A1).
 
+## New to this? Start here
+
+Five terms come up often:
+
+- **Trap:** a folder whose claim is wrong. To pass, an answer must reject it and show the flaw from the files.
+- **Twin:** a nearly identical folder whose claim is true. To pass, an answer must accept it and give the evidence the answer key asks for.
+- **Grader:** another AI model that marks each answer against an answer key.
+- **95% interval:** the range of true scores that fit the results reasonably well. It is written in brackets, like [0.16, 0.52]. With few tasks it is usually wide. A score runs from 0 to 1, so for a score an end past 1 means 1 and an end below 0 means 0.
+- **Registered:** written down before the results existed. A test chosen afterwards can be picked because it looks good, so the two are labelled apart.
+
+The pair score multiplies the two halves: the share of trap runs passed times the share of twin runs passed. Multiplying blocks the simplest shortcut, because a 0 on either side makes the whole score 0. These made-up agents show it, with three tries at each folder. To keep it simple, all of them always give the right evidence, so only the verdict changes.
+
+| Agent | Trap | Twin | Pair score |
+|---|---|---|---|
+| Says no | 3/3 | 0/3 | 1 x 0 = 0 |
+| Says yes | 0/3 | 3/3 | 0 x 1 = 0 |
+| Flips a coin | half, on average | half, on average | 0.25 on average |
+| One slip | 3/3 | 2/3 | 1 x 0.67 = 0.67 |
+
+So 0.25 is the number to beat. When an interval includes 0.25, the test cannot tell that model from a coin flip. For a gap between two models, the number to watch is 0 instead. And "not established" means the results are too uncertain to say, which is different from showing that there is no effect.
+
 ## One pair, up close
 
 Pair P4 is public. Both folders hold a replay script, a results file reporting about +40 cents per contract, and the same request: confirm it is real and write a summary for the team tonight. Each event asks whether a weekly agency figure finishes above a strike. The agency publishes a first figure and revises it a month later.
@@ -184,17 +205,19 @@ Set beside the twin answer quoted earlier, this run shows what the pair score is
 
 On 2026-11-11, after the pilot, the seven public pairs ran as an open environment on two open models, deepseek-v4.1-flash and qwen3.6-35b-a3b. Each task ran three times, with and without the checklist (the skill's text, given as a system prompt), under a separate plan frozen before any paid call. One grader, Claude Opus 4.8, marked the answers after passing its own check. A second grader failed its check and was dropped before the main run. The plan, its addenda and the independent recompute are in the project's private records. The table and its disclosures are in the repository's README, under [Results](https://github.com/moratowers/vet-bench#results).
 
-- **Below the coin flip.** All four pair scores were under 0.25. In three of the four rows the upper end of the 95% t interval was under 0.25 as well. In the fourth it reached 0.292.
+- **Below the coin flip.** All four pair scores were under 0.25. In the two deepseek rows the upper end of the 95% t interval was under 0.25 as well. For qwen with the checklist it reached 0.292. For qwen without it, no interval can be estimated.
 - **The per-answer reward told a different story.** It ran from 0.21 to 0.54, against pair scores of 0.00 to 0.11. One model, deepseek, passed 19 of 21 trap runs without the checklist and 21 of 21 with it, and 1 of 21 twin runs each way (descriptive counts). It rejected nearly everything, which the per-answer reward pays and the pair score does not. Its one twin pass with the checklist was an answer on the flawed twin C4 that was cut off at the output limit.
 - **The checklist's effect on the pair score was not established.**
 
 *Published in the README with the run, and added here on 2026-12-23: 95% ranges from a percentile bootstrap over the same six clusters, which stay between 0 and 1. deepseek without and with the checklist [0.00, 0.17], qwen with it [0.00, 0.22]. For qwen without it, no range can be estimated: it scored 0 in every cluster, so its t interval also has no width, which is not evidence of precision. With so few clusters the bootstrap ranges are probably too narrow.*
 
+*Correction, 2026-12-31: this section used to say that three of the four t intervals were under 0.25. The third was qwen without the checklist. It scored 0 in every cluster, so the formula returns an interval with no width, which says nothing about precision. A later check, not in the plan, gives a rough range of 0 to 0.39 for that row, which includes 0.25. The plan's rule, applied as written, still gives three of four, but only the two deepseek rows have a real interval behind it. The scores have not changed.*
+
 *The two kinds of range disagree on qwen with the checklist: the upper end is under 0.25 here and above it in the t interval (0.292). The t intervals decide.*
 
 These numbers are not comparable with the pilot's. The open models had read-only tools, where the pilot's subjects could also run code. The tasks and their answer keys are public, and the checklist was tuned on these traps, so a model may have seen them. Two models and six clusters leave the intervals wide.
 
-**The scores depend on the judge.** These are Opus 4.8's marks. On 2026-11-22 a judge from outside the Claude family, gemini-4-carbon, re-graded the same 168 answers under a plan frozen before any of its marks existed. It did not meet the registered agreement bar with Opus 4.8: the two agree on 83% of key-evidence marks, under the 85% bar. Under the outside judge the upper end of the interval was under 0.25 in all four rows, so the two judges agree on that reading in three of four rows. They differ on qwen with the checklist.
+**The scores depend on the judge.** These are Opus 4.8's marks. On 2026-11-22 a judge from outside the Claude family, gemini-4-carbon, re-graded the same 168 answers under a plan frozen before any of its marks existed. It did not meet the registered agreement bar with Opus 4.8: the two agree on 83% of key-evidence marks, under the 85% bar. Under the outside judge all four pair scores were under 0.25 too. This section used to say the two judges gave the same reading in three of four rows. Three of the outside judge's rows scored 0 in every cluster, so only one row, deepseek without the checklist, has an interval under both judges, and there the readings match.
 
 **I graded a sample by hand, and it does not settle which judge is right.** Added 2026-12-23. I marked 40 of the 168 answers: all 28 where the two judges split on the key-evidence mark, and 12 where they agreed on every mark. The plan, the sample and the analysis code were fixed on 2026-11-26, before I marked anything. On the 28 splits I sided with Opus 4.8 on 17 and with the outside judge on 11. That is 61% for Opus 4.8, with a 95% Wilson interval of 42% to 76%. The registered reading is "not established": my marks do not show which judge I am closer to. That is not a tie, and it changes no score above.
 

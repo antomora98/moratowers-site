@@ -25,8 +25,8 @@
     "number": {
       "cells": "0.00 to 0.11",
       "rest": "the four pair scores",
-      "sr": "The four pair scores ran from 0.00 to 0.11; a coin flip scores 0.25. The upper end of the 95% interval was under 0.25 in three of the four rows and reached 0.292 in the fourth.",
-      "note": "a coin flip scores 0.25; the upper end of the 95% interval was under 0.25 in three of the four rows and reached 0.292 in the fourth"
+      "sr": "The four pair scores ran from 0.00 to 0.11; a coin flip scores 0.25. The upper end of the 95% interval was under 0.25 in two of the four rows and reached 0.292 in a third; qwen without the checklist has no interval, because every cluster scored 0.",
+      "note": "a coin flip scores 0.25; the upper end of the 95% interval was under 0.25 in two of the four rows and reached 0.292 in a third; qwen without the checklist has no interval, because every cluster scored 0"
     },
     "caption": "Pair score and its 95% t interval over six clusters, under Opus 4.8's marks. A lower end below 0 is drawn at 0."
   },
