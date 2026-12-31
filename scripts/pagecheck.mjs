@@ -4,6 +4,8 @@
 // 2. The vet-bench summary is a box: the page marks it and the stylesheet draws it.
 // 3. Every eval says when it ran and when it was published, every case says when it was published, and each of them is in
 //    the feed with a date.
+// 4. No page prints an interval of no width, such as [0.000, 0.000]: it means every cluster scored the same, not that the
+//    score is known exactly (corrected 2026-12-31).
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
@@ -21,6 +23,8 @@ const names = new Set(pages.map((f) => relative('dist', f)));
 for (const n of Object.keys(NO_COUNTER)) if (!names.has(n)) bad.push(`${n}: named in NO_COUNTER but not built`);
 for (const f of pages) {
   const name = relative('dist', f), html = readFileSync(f, 'utf8');
+  const flat = html.match(/\[(-?\d*\.\d+), \1\]|\binterval (-?\d*\.\d+) to \2(?!\d)/);
+  if (flat) bad.push(`${name}: "${flat[0]}" is an interval of no width; say it is not estimable`);
   const parts = {
     'reading time under the title': /<\/h1>\s*<p class="readtime">\d+ min read<\/p>/,
     'scroll bar': /<div class="readbar"/,

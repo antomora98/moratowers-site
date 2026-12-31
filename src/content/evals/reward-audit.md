@@ -18,6 +18,12 @@ links:
 
 Can an answer win the score without checking the claim?
 
+## An example
+
+Picture a true-or-false test where half the statements are true. A student who writes "false" on every line gets half the marks without reading one.
+
+An AI model can learn the same habit. In training, a reward is the number that tells the model how well it did, and the model drifts toward whatever raises it. If a lazy answer earns as much as an honest try, the model has no reason to do the work.
+
 ## Test
 
 Before any run, the plan registered ten scripted answers and asked what each would earn under four rewards. Among them: always reject, a hedge, and a skeptic who cites the right evidence and never agrees. No model was trained or run under them.

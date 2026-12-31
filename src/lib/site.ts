@@ -20,7 +20,7 @@ export async function getCases() {
 
 // The eval case files in order (n = 1, 2, 3 ...), each with its sections and its question: the Question section's
 // first sentence, up to its question mark, which /evals/ lists. A file out of order or with other sections fails the build.
-const EVAL_SECTIONS = ['Question', 'Test', 'Result', 'What this does not show', 'Lesson'];
+const EVAL_SECTIONS = ['Question', 'An example', 'Test', 'Result', 'What this does not show', 'Lesson'];
 export async function getEvals() {
   const entries = (await getCollection('evals')).sort((a, b) => a.data.n - b.data.n);
   return entries.map((entry, k) => {

@@ -45,7 +45,7 @@ export const caseSchema = z.object({
 });
 
 // An eval case file (src/content/evals): the same case design as the trading cases, with its own fields. The body's
-// sections are Question, Test, Result, What this does not show and Lesson (checked in src/lib/site.ts). The front
+// sections are Question, An example, Test, Result, What this does not show and Lesson (checked in src/lib/site.ts). The front
 // matter holds the verdict, the rest of the label block in order, and the links of the label block's record row. The
 // card's chart is drawn by src/lib/charts.ts from the card's id.
 export const evalSchema = z.object({
